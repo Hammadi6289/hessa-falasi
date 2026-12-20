@@ -1,16 +1,16 @@
 {
     "name": {
-        "ar": "فلك 2026",
-        "en": "Falak Theme 2026"
+        "ar": "حصة الفلاسي",
+        "en": "Hessa Falasi"
     },
-    "slug": "falak-theme-2026",
-    "version": "1.0.0",
-    "author": "Falak Cart",
-    "author_email": "themes@falakcart.sa",
-    "support_url": "https://falakcart.sa/support",
+    "slug": "hessa-falasi",
+    "version": "0.1.0",
+    "author": "Afrasiab Ahmad",
+    "author_email": "a.ahemd@serajj.sa",
+    "support_url": null,
     "description": {
-        "ar": "الثيم الافتراضي لمنصة فلك كارت — المرجع الرسمي لبنية الثيمات",
-        "en": "Falak Cart's default theme — the official reference implementation of the theme structure"
+        "ar": "",
+        "en": ""
     },
     "features": [
         "fonts",
@@ -208,14 +208,20 @@
                         "ar": "تظهر في القائمة الرئيسية قبل قائمتك من شاشة القوائم. أوقف «إظهار الرابط» لإخفاء أي رابط",
                         "en": "Shown in the main menu ahead of your own menu from the Menus screen. Turn off \"Show this link\" to hide one"
                     },
-                    "item_label": { "ar": "رابط", "en": "Link" },
+                    "item_label": {
+                        "ar": "رابط",
+                        "en": "Link"
+                    },
                     "maxLength": 5,
                     "fields": [
                         {
                             "id": "topnav_links.label",
                             "type": "string",
                             "format": "text",
-                            "label": { "ar": "الاسم", "en": "Label" },
+                            "label": {
+                                "ar": "الاسم",
+                                "en": "Label"
+                            },
                             "multilanguage": true,
                             "required": true,
                             "maxLength": 40
@@ -224,8 +230,14 @@
                             "id": "topnav_links.url",
                             "type": "string",
                             "format": "text",
-                            "label": { "ar": "الرابط", "en": "Link" },
-                            "description": { "ar": "مثال: /products أو /about", "en": "Example: /products or /about" },
+                            "label": {
+                                "ar": "الرابط",
+                                "en": "Link"
+                            },
+                            "description": {
+                                "ar": "مثال: /products أو /about",
+                                "en": "Example: /products or /about"
+                            },
                             "required": true,
                             "maxLength": 255
                         },
@@ -233,23 +245,35 @@
                             "id": "topnav_links.visible",
                             "type": "boolean",
                             "format": "switch",
-                            "label": { "ar": "إظهار الرابط", "en": "Show this link" },
+                            "label": {
+                                "ar": "إظهار الرابط",
+                                "en": "Show this link"
+                            },
                             "value": true
                         }
                     ],
                     "value": [
                         {
-                            "topnav_links.label": { "ar": "الرئيسية", "en": "Home" },
+                            "topnav_links.label": {
+                                "ar": "الرئيسية",
+                                "en": "Home"
+                            },
                             "topnav_links.url": "/",
                             "topnav_links.visible": true
                         },
                         {
-                            "topnav_links.label": { "ar": "المنتجات", "en": "Products" },
+                            "topnav_links.label": {
+                                "ar": "المنتجات",
+                                "en": "Products"
+                            },
                             "topnav_links.url": "/products",
                             "topnav_links.visible": true
                         },
                         {
-                            "topnav_links.label": { "ar": "المدونة", "en": "Blog" },
+                            "topnav_links.label": {
+                                "ar": "المدونة",
+                                "en": "Blog"
+                            },
                             "topnav_links.url": "/blogs",
                             "topnav_links.visible": true
                         }
@@ -950,5 +974,6 @@
                 "footer_is_dark": true
             }
         }
-    ]
+    ],
+    "repository": "https://github.com/aahemd-glitch/hessa-falasi"
 }
