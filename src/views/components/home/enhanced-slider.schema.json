@@ -31,8 +31,15 @@
             "value": [
                 {
                     "slides.image": "/theme-assets/falak-theme-2026/1.0.0/images/slider-placeholder-1600x559.png",
-                    "slides.title": { "ar": "", "en": "" },
-                    "slides.description": { "ar": "", "en": "" }
+                    "slides.title": {
+                        "ar": "تسوّقي المجموعة",
+                        "en": "Shop the collection"
+                    },
+                    "slides.description": {
+                        "ar": "اكتشفي الأناقة الخالدة",
+                        "en": "Discover timeless elegance"
+                    },
+                    "slides.button_url": "/products"
                 }
             ],
             "fields": [
@@ -140,12 +147,76 @@
                     },
                     "required": false,
                     "maxLength": 255,
-                    "conditions": [
-                        {
-                            "id": "slides.button_text",
-                            "operation": "not_empty"
-                        }
-                    ]
+                    "description": {
+                        "ar": "بدون نص زر تصبح الشريحة كلها رابطاً",
+                        "en": "Without a button label the whole slide becomes the link"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "height",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": {
+                "ar": "ارتفاع السلايدر",
+                "en": "Slider height"
+            },
+            "value": "full",
+            "options": [
+                {
+                    "label": {
+                        "ar": "كامل الشاشة",
+                        "en": "Full screen"
+                    },
+                    "value": "full"
+                },
+                {
+                    "label": {
+                        "ar": "قياسي",
+                        "en": "Standard"
+                    },
+                    "value": "standard"
+                }
+            ]
+        },
+        {
+            "id": "text_position",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": {
+                "ar": "مكان النص",
+                "en": "Text position"
+            },
+            "value": "bottom-start",
+            "options": [
+                {
+                    "label": {
+                        "ar": "أسفل البداية",
+                        "en": "Bottom start"
+                    },
+                    "value": "bottom-start"
+                },
+                {
+                    "label": {
+                        "ar": "أسفل الوسط",
+                        "en": "Bottom centre"
+                    },
+                    "value": "bottom-center"
+                },
+                {
+                    "label": {
+                        "ar": "الوسط",
+                        "en": "Centre"
+                    },
+                    "value": "center"
+                }
+            ],
+            "conditions": [
+                {
+                    "id": "height",
+                    "operation": "=",
+                    "value": "full"
                 }
             ]
         },

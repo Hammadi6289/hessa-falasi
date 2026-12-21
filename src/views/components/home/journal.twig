@@ -1,0 +1,33 @@
+{#
+    Journal — up to three articles: picture, title, excerpt, underlined link.
+    With source "blogs" hessa.js fills the grid from the store's latest posts;
+    the section hides itself when there are none.
+
+    | component.title / button_text / button_url    |
+    | component.source   | 'blogs' | 'manual'       |
+    | component.items[]  | image, title, excerpt, url |
+#}
+{% set auto = component.source|default('blogs') == 'blogs' %}
+<section class="block hf-journal{{ component.layout|default('grid') == 'featured' ? ' hf-journal--featured' : '' }}" id="journal-{{ position }}" {{ falak_section() }}>
+    <div class="container">
+        {% if component.title %}
+            <h2 class="block__title" data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}">{{ component.title }}</h2>
+        {% endif %}
+        <div class="hf-journal__grid"{% if auto %} data-hf-journal data-limit="{{ component.layout|default('grid') == 'featured' ? 12 : 3 }}" data-more="{{ trans('blog.read_more') }}"{% else %} data-falak-field="items" data-falak-label="{{ trans('editor.field.items') }}" data-falak-bind="none"{% endif %}>
+            {% for item in (auto ? [] : component.items|default([])) %}
+                {% set link = item.url|default('/blogs') %}
+                <article class="hf-article">
+                    <a class="hf-article__media" href="{{ link }}" tabindex="-1" aria-hidden="true">{% if item.image %}<img src="{{ item.image }}" alt="" loading="lazy">{% endif %}</a>
+                    <div class="hf-article__body">
+                        <h3><a href="{{ link }}">{{ item.title }}</a></h3>
+                        {% if item.excerpt %}<p>{{ item.excerpt }}</p>{% endif %}
+                        <a class="hf-underline" href="{{ link }}">{{ trans('blog.read_more') }}</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+        {% if component.button_text and component.button_url %}
+            <p class="hf-section-foot"><a class="btn btn--primary" href="{{ component.button_url }}" data-falak-field="button_text" data-falak-label="{{ trans('editor.field.button') }}">{{ component.button_text }}</a></p>
+        {% endif %}
+    </div>
+</section>

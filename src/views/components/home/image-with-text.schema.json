@@ -81,6 +81,32 @@
     ],
     "fields": [
         {
+            "id": "layout",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": {
+                "ar": "التخطيط",
+                "en": "Layout"
+            },
+            "value": "split",
+            "options": [
+                {
+                    "label": {
+                        "ar": "صورة بجانب النص",
+                        "en": "Picture beside text"
+                    },
+                    "value": "split"
+                },
+                {
+                    "label": {
+                        "ar": "صفحة بعنوان في الوسط",
+                        "en": "Page with a centred title"
+                    },
+                    "value": "page"
+                }
+            ]
+        },
+        {
             "id": "image",
             "type": "string",
             "format": "image",
@@ -92,7 +118,7 @@
                 "ar": "المقاس المناسب 800×600 بكسل",
                 "en": "Recommended size 800x600 px"
             },
-            "required": true
+            "required": false
         },
         {
             "id": "title",
@@ -105,6 +131,25 @@
             "multilanguage": true,
             "required": false,
             "maxLength": 100
+        },
+        {
+            "id": "lead",
+            "type": "string",
+            "format": "textarea",
+            "label": {
+                "ar": "مقدمة",
+                "en": "Opening line"
+            },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 255,
+            "conditions": [
+                {
+                    "id": "layout",
+                    "operation": "=",
+                    "value": "page"
+                }
+            ]
         },
         {
             "id": "text",

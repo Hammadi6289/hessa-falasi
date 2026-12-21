@@ -43,9 +43,10 @@
     the customizer, so a merchant whose menu already has a Home turns the
     starter one off rather than living with two.
 #}
+{% set store_menus = theme.settings.get('theme_links_only') ? {} : menus %}
 {% set starter_links = theme.settings.get('topnav_links')|default([]) %}
 {% set store_root = store.url|trim('/') %}
-{% set has_cats = menus.categories_menu|default([])|length > 0 %}
+{% set has_cats = store_menus.categories_menu|default([])|length > 0 %}
 <falak-menu>
     <nav class="main-menu" id="main-menu" aria-label="{{ trans('common.menu') }}">
         {# Icon sprite for the drawer rows. <use> keeps every row's markup to
@@ -72,10 +73,10 @@
         {# ------------------------------------------------ drawer: brand row #}
         <div class="main-menu__head">
             <a href="{{ store.url }}" class="main-menu__brand" aria-label="{{ store.name }}">
-                {% if store.logo %}
+                {% if store.logo and not theme.settings.get('header_wordmark') %}
                     <img src="{{ store.logo }}" alt="{{ store.name }}" width="36" height="36">
                 {% else %}
-                    <span>{{ store.name }}</span>
+                    <span>{{ theme.settings.get('header_wordmark')|default(store.name) }}</span>
                 {% endif %}
             </a>
             <button class="main-menu__close" type="button" data-menu-close
@@ -146,7 +147,7 @@
                     {% endif %}
                 {% endfor %}
 
-                {% for item in menus.main_menu|default([]) %}
+                {% for item in store_menus.main_menu|default([]) %}
                     {% set u = item.url|default('/') %}
                     {% set icon = 'link' %}
                     {% if u == '/' or u|trim('/') == store_root %}{% set icon = 'home' %}
@@ -204,7 +205,7 @@
                                <li> with a nested <ul>, whatever its depth, and
                                turns its first tap into "open" and the second
                                into the link. The caret comes with has-children. #}
-                            {% for cat in menus.categories_menu %}
+                            {% for cat in store_menus.categories_menu %}
                                 <li{{ cat.children|length > 0 ? ' class="main-menu__item has-children"' : '' }}>
                                     <a href="{{ cat.url }}"{{ cat.is_new_tab ? ' target="_blank" rel="noopener"' : '' }}>
                                         {{ cat.title }}

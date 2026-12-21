@@ -1,0 +1,125 @@
+{
+    "key": "falak-brand-names",
+    "path": "home.brand-names",
+    "title": {
+        "ar": "علامات تعاونّا معها",
+        "en": "Brand strip"
+    },
+    "icon": "price-tag-3-line",
+    "preview": "images/sections/brand-names.png",
+    "is_default": false,
+    "default_sort": 60,
+    "areas": [
+        "home",
+        "pages"
+    ],
+    "styleable": [
+        {
+            "id": "title",
+            "label": {
+                "ar": "عنوان القسم",
+                "en": "Section title"
+            },
+            "properties": [
+                "font_size",
+                "font_weight",
+                "color"
+            ]
+        }
+    ],
+    "fields": [
+        {
+            "id": "title",
+            "type": "string",
+            "format": "text",
+            "label": {
+                "ar": "عنوان القسم",
+                "en": "Section title"
+            },
+            "required": false,
+            "maxLength": 100,
+            "multilanguage": true
+        },
+        {
+            "id": "items",
+            "type": "collection",
+            "format": "collection",
+            "label": {
+                "ar": "العلامات",
+                "en": "Brands"
+            },
+            "item_label": {
+                "ar": "علامة",
+                "en": "Brand"
+            },
+            "required": false,
+            "minLength": 1,
+            "maxLength": 30,
+            "fields": [
+                {
+                    "id": "items.name",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "الاسم",
+                        "en": "Name"
+                    },
+                    "required": false,
+                    "maxLength": 60
+                },
+                {
+                    "id": "items.image",
+                    "type": "string",
+                    "format": "image",
+                    "label": {
+                        "ar": "الشعار",
+                        "en": "Logo"
+                    },
+                    "required": false,
+                    "description": {
+                        "ar": "اختياري، ويظهر بدلاً من الاسم. استخدم شعارات لديك إذن بها",
+                        "en": "Optional, shown instead of the name. Use only logos you have permission for"
+                    }
+                },
+                {
+                    "id": "items.url",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "الرابط",
+                        "en": "Link"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                }
+            ],
+            "value": [
+                {
+                    "items.name": "Brand 1",
+                    "items.image": null,
+                    "items.url": null
+                },
+                {
+                    "items.name": "Brand 2",
+                    "items.image": null,
+                    "items.url": null
+                },
+                {
+                    "items.name": "Brand 3",
+                    "items.image": null,
+                    "items.url": null
+                },
+                {
+                    "items.name": "Brand 4",
+                    "items.image": null,
+                    "items.url": null
+                },
+                {
+                    "items.name": "Brand 5",
+                    "items.image": null,
+                    "items.url": null
+                }
+            ]
+        }
+    ]
+}

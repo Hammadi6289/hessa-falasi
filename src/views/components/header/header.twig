@@ -12,7 +12,12 @@
     which the customizer edits by group — data-falak-* addresses a component
     blueprint's fields, so there is nothing to tag here.
 #}
-<header class="site-header{{ theme.settings.get('header_is_sticky', true) ? ' site-header--sticky' : '' }}">
+{# "Use this theme's own links only" leaves the store's shared menus alone and
+   simply does not draw them here. #}
+{% set store_menus = theme.settings.get('theme_links_only') ? {} : menus %}
+<header data-hf-header
+        style="--hf-l-search: '{{ trans('search.title')|escape('css') }}'; --hf-l-account: '{{ trans('header.account')|escape('css') }}'; --hf-l-cart: '{{ trans('cart.title')|escape('css') }}'"
+        class="site-header{{ theme.settings.get('header_text_controls', true) ? ' site-header--text' : '' }}{{ theme.settings.get('header_transparent', true) ? ' site-header--can-overlay' : '' }}{{ theme.settings.get('header_is_sticky', true) ? ' site-header--sticky' : '' }}">
     {# Maintenance notice — plain and static, and not dismissible by default:
        unlike the announcement bar below, this is meant to stay put. Above
        the announcement bar since it takes priority when both are on. #}
@@ -48,10 +53,10 @@
             </button>
 
             <a href="{{ store.url }}" class="site-header__logo" aria-label="{{ store.name }}">
-                {% if store.logo %}
+                {% if store.logo and not theme.settings.get('header_wordmark') %}
                     <img src="{{ store.logo }}" alt="{{ store.name }}" width="42" height="42">
                 {% else %}
-                    <span>{{ store.name }}</span>
+                    <span>{{ theme.settings.get('header_wordmark')|default(store.name) }}</span>
                 {% endif %}
             </a>
 
@@ -99,7 +104,7 @@
         </form>
     </div>
 
-    {% if menus.categories_menu|default([])|length > 0 %}
+    {% if store_menus.categories_menu|default([])|length > 0 %}
         <div class="site-header__navbar">
             <div class="container">
                 <nav class="cat-bar" aria-label="{{ trans('common.categories') }}">
@@ -119,7 +124,7 @@
                            bottom sheet (.cat-sheet); the drawer carries the
                            same tree (menu.twig).
                            The id feeds aria-controls; it is unique per chip. #}
-                        {% for item in menus.categories_menu %}
+                        {% for item in store_menus.categories_menu %}
                             {% set kids = item.children|default([]) %}
                             <li class="cat-bar__item{{ kids|length > 0 ? ' has-children' : '' }}">
                                 <a href="{{ item.url }}"{{ item.is_new_tab ? ' target="_blank" rel="noopener"' : '' }}{% if kids|length > 0 %} aria-haspopup="true" aria-expanded="false" aria-controls="cat-bar-sub-{{ loop.index }}"{% endif %}>

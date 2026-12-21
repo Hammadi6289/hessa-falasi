@@ -1,0 +1,21 @@
+{#
+    Brand strip: names in the theme's own type, or a logo where one is uploaded.
+    | component.title         | ?string | localized                       |
+    | component.items[].name  | string  | shown unless there is a logo    |
+    | component.items[].image | ?string | logo URL                        |
+    | component.items[].url   | ?string | link                            |
+#}
+<section class="block hf-brands" id="brand-names-{{ position }}" {{ falak_section() }}>
+    <div class="container">
+        {% if component.title %}<h2 class="block__title" data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}">{{ component.title }}</h2>{% endif %}
+        <ul class="hf-brands__list" data-falak-field="items" data-falak-label="{{ trans('editor.field.items') }}" data-falak-bind="none">
+            {% for item in component.items|default([]) %}
+                <li>
+                    {% if item.url|default(null) %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{% endif %}
+                    {% if item.image|default(null) %}<img src="{{ item.image }}" alt="{{ item.name|default('') }}" loading="lazy">{% else %}<span dir="auto">{{ item.name|default('') }}</span>{% endif %}
+                    {% if item.url|default(null) %}</a>{% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>

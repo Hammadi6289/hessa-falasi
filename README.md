@@ -37,6 +37,8 @@ theme.json                  manifest: name, settings schema, presets
 src/
   assets/
     styles/app.css          design system — token-driven, RTL via logical properties
+    styles/hessa.css        this theme's look, loaded after app.css
+    js/hessa.js             header over the hero, store data fills, reveal
     js/app.js               menu drawer, add-to-cart, qty stepper, gallery
     js/home.js              hero slider
     images/sections/        one preview thumbnail per block, 800px wide (see below)
@@ -73,7 +75,10 @@ loading them from other domains.
 | Component | Areas | Preview |
 |---|---|---|
 | Hero slider | home | `enhanced-slider.png` |
+| Collection tiles | home, pages | `collection-tiles.png` |
 | Products grid | home, pages | `products.png` |
+| Journal | home, pages | `journal.png` |
+| Boutique location | home, pages | `boutique-map.png` |
 | Products carousel | home, pages | `products-slider.png` |
 | Video commerce | home, pages | `video-products.png` |
 | Videos slider | home, pages | `videos-slider.png` |
@@ -88,6 +93,7 @@ loading them from other domains.
 | Newsletter | home, pages | `newsletter.png` |
 | Contact form | home, pages | `contact.png` |
 | Custom HTML | home, pages | `custom-html.png` |
+| Brand strip | home, pages | `brand-names.png` |
 
 ### Preview thumbnails
 

@@ -17,7 +17,7 @@
 {% extends "layouts.master" %}
 
 {% block content %}
-    <div class="container blog-post">
+    <div class="container blog-post" data-hf-byline="{{ trans('blog.written_by') }} {{ theme.settings.get('header_wordmark')|default(store.name) }}">
         <custom-falak-blog-article slug="{{ slug }}"></custom-falak-blog-article>
     </div>
 {% endblock %}

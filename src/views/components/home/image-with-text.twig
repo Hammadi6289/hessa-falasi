@@ -22,12 +22,23 @@
     Styleable parts: `body` on .image-text__body. The title, text, button and
     image are styled through their existing data-falak-field tags.
 #}
+{% if component.layout|default('split') == 'page' %}
+<section class="block hf-page" id="image-text-{{ position }}" {{ falak_section() }}>
+    {% if component.title %}<h1 class="hf-page__title" data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}">{{ component.title }}</h1>{% endif %}
+    <div class="hf-page__body">
+        {% if component.lead %}<h2 data-falak-field="lead" data-falak-label="{{ trans('editor.field.text') }}">{{ component.lead }}</h2>{% endif %}
+        {% if component.image %}<img data-falak-field="image" data-falak-label="{{ trans('editor.field.image') }}" src="{{ component.image }}" alt="" loading="lazy">{% endif %}
+        {% if component.text %}<p data-falak-field="text" data-falak-label="{{ trans('editor.field.text') }}">{{ component.text }}</p>{% endif %}
+        {% if component.button_text and component.button_url %}<a class="btn btn--primary" data-falak-field="button_text" data-falak-label="{{ trans('editor.field.button') }}" data-falak-bind-href="button_url" href="{{ component.button_url }}">{{ component.button_text }}</a>{% endif %}
+    </div>
+</section>
+{% else %}
 <section class="block block--image-text" id="image-text-{{ position }}" {{ falak_section() }}>
     <div class="container">
         <div class="image-text{{ component.flipped ? ' image-text--flipped' : '' }}">
-            <div class="image-text__media">
+            {% if component.image %}<div class="image-text__media">
                 <img data-falak-field="image" data-falak-label="{{ trans('editor.field.image') }}" src="{{ component.image }}" alt="{{ component.title|default('') }}" loading="lazy">
-            </div>
+            </div>{% endif %}
             <div class="image-text__body" data-falak-part="body">
                 {% if component.title %}<h2 data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}">{{ component.title }}</h2>{% endif %}
                 {% if component.text %}<p data-falak-field="text" data-falak-label="{{ trans('editor.field.text') }}">{{ component.text }}</p>{% endif %}
@@ -38,3 +49,4 @@
         </div>
     </div>
 </section>
+{% endif %}

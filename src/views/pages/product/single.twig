@@ -32,7 +32,7 @@
             {% set gallery_count = own_images|length + variant_images|length %}
             {% set first_image = own_images|length > 0 ? own_images|first : (variant_images|length > 0 ? (variant_images|first).url : '') %}
 
-            <div class="product-single__gallery{{ is_printing ? ' product-single__gallery--rail' : '' }}" data-gallery>
+            <div class="product-single__gallery product-single__gallery--rail" data-gallery>
                 {% if first_image %}
                     <div class="gallery__main">
                         <img src="{{ first_image }}" alt="{{ product.name }}"
@@ -63,6 +63,11 @@
                         {% endif %}
                     </div>
 
+                    {% if not is_printing and own_images|length > 1 %}
+                        <div class="gallery__stack">
+                            {% for image in own_images %}{% if not loop.first %}<img src="{{ image }}" alt="{{ product.name }}" loading="lazy" data-hf-stack="{{ image }}">{% endif %}{% endfor %}
+                        </div>
+                    {% endif %}
                     {% if gallery_count > 1 %}
                         <div class="gallery__thumbs">
                             {% for image in own_images %}
@@ -357,7 +362,7 @@
            never suggests itself. #}
         <section class="product-single__related">
             <h2>{{ trans('product.related') }}</h2>
-            <falak-products-list limit="5" columns="4" card-button source="product.single"
+            <falak-products-list limit="5" columns="4" {% if theme.settings.get('product_card_buttons') %}card-button{% endif %} source="product.single"
                 data-exclude-product="{{ product.id }}" data-max-cards="4"></falak-products-list>
         </section>
     </div>

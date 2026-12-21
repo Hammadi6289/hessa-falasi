@@ -1,0 +1,29 @@
+{#
+    Boutique location — a white card with name, address and hours beside a map.
+
+    | component.title / address / hours / button_text / button_url |
+    | component.map_url | a Google Maps embed link; anything else is ignored |
+    | component.image   | shown when there is no usable map link            |
+#}
+{% set map = component.map_url|default('')|trim %}
+<section class="block hf-map" id="boutique-{{ position }}" {{ falak_section() }}>
+    <div class="container">
+        <div class="hf-map__box">
+            <div class="hf-map__info">
+                <h2 class="hf-map__title" data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}">{{ component.title }}</h2>
+                {% if component.address %}<p data-falak-field="address" data-falak-label="{{ trans('editor.field.text') }}">{{ component.address }}</p>{% endif %}
+                {% if component.hours %}<p data-falak-field="hours" data-falak-label="{{ trans('editor.field.text') }}">{{ component.hours }}</p>{% endif %}
+                {% if component.button_text and component.button_url %}
+                    <a class="btn btn--primary" href="{{ component.button_url }}" target="_blank" rel="noopener" data-falak-field="button_text" data-falak-label="{{ trans('editor.field.button') }}">{{ component.button_text }}</a>
+                {% endif %}
+            </div>
+            <div class="hf-map__frame" data-falak-field="map_url" data-falak-bind="none">
+                {% if map starts with 'https://www.google.com/maps/embed' or (map starts with 'https://www.google.com/maps?' and 'output=embed' in map) %}
+                    <iframe src="{{ map }}" title="{{ component.title }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                {% elseif component.image %}
+                    <img src="{{ component.image }}" alt="" loading="lazy">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>

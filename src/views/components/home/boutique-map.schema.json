@@ -1,0 +1,137 @@
+{
+    "key": "falak-boutique-map",
+    "path": "home.boutique-map",
+    "title": {
+        "ar": "موقع البوتيك",
+        "en": "Boutique location"
+    },
+    "icon": "map-pin-line",
+    "preview": "images/sections/boutique-map.png",
+    "is_default": true,
+    "default_sort": 50,
+    "areas": [
+        "home",
+        "pages"
+    ],
+    "styleable": [
+        {
+            "id": "title",
+            "label": {
+                "ar": "عنوان القسم",
+                "en": "Section title"
+            },
+            "properties": [
+                "font_size",
+                "font_weight",
+                "color"
+            ]
+        }
+    ],
+    "fields": [
+        {
+            "id": "title",
+            "type": "string",
+            "format": "text",
+            "label": {
+                "ar": "اسم الفرع",
+                "en": "Boutique name"
+            },
+            "required": false,
+            "maxLength": 100,
+            "multilanguage": true,
+            "value": {
+                "ar": "زوري البوتيك",
+                "en": "Visit our boutique"
+            }
+        },
+        {
+            "id": "address",
+            "type": "string",
+            "format": "textarea",
+            "label": {
+                "ar": "العنوان",
+                "en": "Address"
+            },
+            "required": false,
+            "maxLength": 255,
+            "multilanguage": true,
+            "value": {
+                "ar": "أضيفي عنوان الفرع هنا",
+                "en": "Add your boutique address here"
+            }
+        },
+        {
+            "id": "hours",
+            "type": "string",
+            "format": "textarea",
+            "label": {
+                "ar": "ساعات العمل",
+                "en": "Opening hours"
+            },
+            "required": false,
+            "maxLength": 255,
+            "multilanguage": true,
+            "value": {
+                "ar": "يومياً 10 ص – 10 م",
+                "en": "Daily 10 AM – 10 PM"
+            }
+        },
+        {
+            "id": "map_url",
+            "type": "string",
+            "format": "text",
+            "label": {
+                "ar": "رابط خرائط جوجل",
+                "en": "Google Maps link"
+            },
+            "required": false,
+            "maxLength": 600,
+            "description": {
+                "ar": "من جوجل: مشاركة ← تضمين خريطة، ثم الصقي الرابط داخل src",
+                "en": "In Google Maps: Share, Embed a map, then paste the link inside src"
+            }
+        },
+        {
+            "id": "image",
+            "type": "string",
+            "format": "image",
+            "label": {
+                "ar": "صورة بدل الخريطة",
+                "en": "Picture instead of the map"
+            },
+            "required": false,
+            "description": {
+                "ar": "تظهر عندما لا يوجد رابط خريطة",
+                "en": "Shown when there is no map link"
+            }
+        },
+        {
+            "id": "button_text",
+            "type": "string",
+            "format": "text",
+            "label": {
+                "ar": "نص الزر",
+                "en": "Button label"
+            },
+            "required": false,
+            "maxLength": 40,
+            "multilanguage": true,
+            "value": {
+                "ar": "احصلي على الاتجاهات",
+                "en": "Get directions"
+            }
+        },
+        {
+            "id": "button_url",
+            "type": "string",
+            "format": "text",
+            "label": {
+                "ar": "رابط الاتجاهات",
+                "en": "Directions link"
+            },
+            "required": false,
+            "maxLength": 600,
+            "value": "https://maps.google.com"
+        }
+    ]
+}

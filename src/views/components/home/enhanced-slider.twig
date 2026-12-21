@@ -48,7 +48,7 @@
         hard-coding it, so a merchant can stop the carousel or slow it down.
         A speed of 0 is how "do not advance" reaches the script.
     #}
-    <div class="hero-slider"
+    <div class="hero-slider{{ component.height|default('full') == 'full' ? ' hero-slider--full hero-slider--' ~ component.text_position|default('bottom-start') : '' }}"
          data-autoplay="{{ autoplay ? (component.autoplay_speed|default('5000')) : '0' }}">
         {% for slide in component.slides %}
             {#
@@ -117,6 +117,10 @@
                         <a class="btn btn--primary" data-falak-part="slide_button" href="{{ slide.button_url }}">{{ slide.button_text }}</a>
                     {% endif %}
                 </div>
+                {# No button label but a link: the whole slide is the link. #}
+                {% if slide.button_url|default(null) and not slide.button_text|default(null) %}
+                    <a class="hero-slider__cover" href="{{ slide.button_url }}" aria-label="{{ slide.title|default(trans('common.products')) }}"></a>
+                {% endif %}
             </div>
         {% endfor %}
 

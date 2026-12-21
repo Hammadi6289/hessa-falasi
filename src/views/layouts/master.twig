@@ -53,7 +53,9 @@
 
     {% block styles %}{% endblock %}
     {# ?v= busts browser caches from before the dev no-cache header; bump on asset changes #}
-    <link rel="stylesheet" href="{{ 'styles/app.css'|asset }}?v=57">
+    <link rel="stylesheet" href="{{ 'styles/app.css'|asset }}?v=58">
+    {# The Hessa Falasi look, over the starter's own stylesheet. #}
+    <link rel="stylesheet" href="{{ 'styles/hessa.css'|asset }}?v=16">
 
     <style>
         :root {
@@ -61,7 +63,8 @@
                already carries the theme's own palette (the platform reads its
                --color-primary from there), including shades darker()/lighter()
                would not reproduce. #}
-            {% if theme.color.source == 'store' %}
+            {# The theme's black palette unless the merchant hands colour back to the store's branding. #}
+            {% if theme.color.source == 'store' and not theme.settings.get('theme_palette', true) %}
             --color-primary: {{ theme.color.primary }};
             --color-primary-dark: {{ theme.color.darker(12) }};
             --color-primary-light: {{ theme.color.lighter(12) }};
@@ -69,6 +72,7 @@
                (near-white when primary is dark) — never the body text color. #}
             --color-on-primary: {{ theme.color.text }};
             {% endif %}
+            --hf-card-ratio: {{ theme.settings.get('product_card_ratio')|default('9/16') }};
             --font-main: 'Falak Riyal', '{{ theme.font.name }}';
 
             {# Merchant background colours (customizer -> Colors group).
@@ -142,7 +146,7 @@
     {# platform injections: custom CSS, tracking, content protection #}
     {% hook 'head:end' %}
 </head>
-<body class="theme-falak {% hook 'body:classes' %}{{ theme.settings.get('topnav_is_dark') ? ' topnav-is-dark' : '' }}{{ theme.settings.get('footer_is_dark') ? ' footer-is-dark' : '' }}">
+<body class="theme-falak {% hook 'body:classes' %}{{ theme.settings.get('quiet_controls', true) ? ' hf-quiet' : '' }}{{ theme.settings.get('product_show_questions', false) ? '' : ' hf-no-questions' }}{{ theme.settings.get('blog_show_comments', false) ? '' : ' hf-no-comments' }}{{ theme.settings.get('chat_button_dark', true) ? ' hf-chat' : '' }}{{ theme.settings.get('footer_social_short', true) ? ' hf-social-short' : '' }}{{ theme.settings.get('topnav_is_dark') ? ' topnav-is-dark' : '' }}{{ theme.settings.get('footer_is_dark') ? ' footer-is-dark' : '' }}" style="--hf-l-chat: '{{ trans('chat.label')|escape('css') }}'">
     {% hook 'body:start' %}
 
     {#
@@ -230,6 +234,7 @@
     </script>
 
     <script defer src="{{ 'js/app.js'|asset }}?v=24"></script>
+    <script defer src="{{ 'js/hessa.js'|asset }}?v=7"></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

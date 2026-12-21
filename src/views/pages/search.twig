@@ -9,19 +9,47 @@
 {% block title %}{{ trans('search.title') }} — {{ store.name }}{% endblock %}
 
 {% block content %}
-    <div class="container product-listing">
+    <div class="container product-listing{{ products|default([])|length > 0 ? ' product-listing--with-sidebar' : '' }}">
         <header class="page-head">
             <h1>{{ trans('search.title') }}</h1>
             {% if query|default('') %}
-                <p class="page-head__meta">{{ trans('search.results_for') }} «{{ query }}»</p>
+                <p class="page-head__meta">{{ products|default([])|length == 1 ? trans('search.one_result') : trans('search.results_count', {count: products|default([])|length}) }} — “{{ query }}”</p>
             {% endif %}
         </header>
 
         {% if products|default([])|length > 0 %}
-            <div class="product-grid">
-                {% for product in products %}
-                    {% include 'pages.partials.product-card' %}
-                {% endfor %}
+            {# Same bar and sidebar as the listing. The server answers a search
+               with every match at once, so hessa.js sorts and narrows the cards
+               already on the page; the choice still lives in the query string. #}
+            <div class="product-listing__toolbar">
+                <button type="button" class="btn btn--outline product-listing__filters-trigger" data-filters-open>{{ trans('filters.title') }}</button>
+                <label class="product-listing__sort">
+                    <span>{{ trans('common.sort') }}</span>
+                    <select class="f-input" data-hf-sort>
+                        {% for key in ['relevance', 'price_asc', 'price_desc', 'name'] %}
+                            <option value="{{ key }}">{{ trans('sort.' ~ key) }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </div>
+
+            <div class="product-listing__layout">
+                <aside class="product-listing__sidebar" data-filters-panel aria-label="{{ trans('filters.title') }}">
+                    <div class="product-listing__sidebar-head">
+                        <h2>{{ trans('filters.title') }}</h2>
+                        <button type="button" class="product-listing__sidebar-close" data-filters-close aria-label="{{ trans('common.close') }}">×</button>
+                    </div>
+                    <div data-hf-search-filters></div>
+                </aside>
+                <div class="product-listing__backdrop" data-filters-backdrop hidden></div>
+                <div class="product-listing__main">
+                    <p class="hf-no-match" data-hf-no-match hidden>{{ trans('filters.no_results') }}</p>
+                    <div class="product-grid" data-hf-search-grid>
+                        {% for product in products %}
+                            {% include 'pages.partials.product-card' %}
+                        {% endfor %}
+                    </div>
+                </div>
             </div>
         {% else %}
             <falak-placeholder icon="🔍" text="{{ trans('search.no_results') }}"

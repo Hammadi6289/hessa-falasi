@@ -1,0 +1,212 @@
+{
+    "key": "falak-journal",
+    "path": "home.journal",
+    "title": {
+        "ar": "من المدونة",
+        "en": "Journal"
+    },
+    "icon": "article-line",
+    "preview": "images/sections/journal.png",
+    "is_default": true,
+    "default_sort": 40,
+    "areas": [
+        "home",
+        "pages"
+    ],
+    "styleable": [
+        {
+            "id": "title",
+            "label": {
+                "ar": "عنوان القسم",
+                "en": "Section title"
+            },
+            "properties": [
+                "font_size",
+                "font_weight",
+                "color"
+            ]
+        }
+    ],
+    "fields": [
+        {
+            "id": "title",
+            "type": "string",
+            "format": "text",
+            "label": {
+                "ar": "عنوان القسم",
+                "en": "Section title"
+            },
+            "required": false,
+            "maxLength": 100,
+            "multilanguage": true,
+            "value": {
+                "ar": "مقالات مختارة",
+                "en": "Featured articles"
+            }
+        },
+        {
+            "id": "layout",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": {
+                "ar": "التخطيط",
+                "en": "Layout"
+            },
+            "value": "grid",
+            "options": [
+                {
+                    "label": {
+                        "ar": "ثلاثة أعمدة",
+                        "en": "Three columns"
+                    },
+                    "value": "grid"
+                },
+                {
+                    "label": {
+                        "ar": "المقال الأول كبير",
+                        "en": "First article large"
+                    },
+                    "value": "featured"
+                }
+            ]
+        },
+        {
+            "id": "source",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": {
+                "ar": "مصدر المقالات",
+                "en": "Articles from"
+            },
+            "value": "blogs",
+            "options": [
+                {
+                    "label": {
+                        "ar": "مدونة المتجر تلقائياً",
+                        "en": "The store's blog, automatically"
+                    },
+                    "value": "blogs"
+                },
+                {
+                    "label": {
+                        "ar": "مقالات أضيفها يدوياً",
+                        "en": "Articles I add by hand"
+                    },
+                    "value": "manual"
+                }
+            ]
+        },
+        {
+            "id": "items",
+            "type": "collection",
+            "format": "collection",
+            "label": {
+                "ar": "المقالات",
+                "en": "Articles"
+            },
+            "item_label": {
+                "ar": "مقال",
+                "en": "Article"
+            },
+            "required": false,
+            "minLength": 1,
+            "maxLength": 12,
+            "fields": [
+                {
+                    "id": "items.image",
+                    "type": "string",
+                    "format": "image",
+                    "label": {
+                        "ar": "الصورة",
+                        "en": "Image"
+                    },
+                    "required": false
+                },
+                {
+                    "id": "items.title",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "العنوان",
+                        "en": "Title"
+                    },
+                    "required": false,
+                    "maxLength": 120,
+                    "multilanguage": true
+                },
+                {
+                    "id": "items.excerpt",
+                    "type": "string",
+                    "format": "textarea",
+                    "label": {
+                        "ar": "المقتطف",
+                        "en": "Excerpt"
+                    },
+                    "required": false,
+                    "maxLength": 240,
+                    "multilanguage": true
+                },
+                {
+                    "id": "items.url",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "رابط المقال",
+                        "en": "Article link"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                }
+            ],
+            "value": [
+                {
+                    "items.image": null,
+                    "items.title": {
+                        "ar": "عنوان المقال",
+                        "en": "Article title"
+                    },
+                    "items.excerpt": {
+                        "ar": "نبذة قصيرة عن المقال",
+                        "en": "A short line about the article"
+                    },
+                    "items.url": "/blogs"
+                }
+            ],
+            "conditions": [
+                {
+                    "id": "source",
+                    "operation": "=",
+                    "value": "manual"
+                }
+            ]
+        },
+        {
+            "id": "button_text",
+            "type": "string",
+            "format": "text",
+            "label": {
+                "ar": "نص الزر",
+                "en": "Button label"
+            },
+            "required": false,
+            "maxLength": 40,
+            "multilanguage": true,
+            "value": {
+                "ar": "عرض كل المقالات",
+                "en": "View all articles"
+            }
+        },
+        {
+            "id": "button_url",
+            "type": "string",
+            "format": "text",
+            "label": {
+                "ar": "رابط الزر",
+                "en": "Button link"
+            },
+            "required": false,
+            "maxLength": 255,
+            "value": "/blogs"
+        }
+    ]
+}

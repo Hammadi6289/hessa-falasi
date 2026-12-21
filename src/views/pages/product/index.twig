@@ -31,8 +31,49 @@
         <falak-breadcrumb></falak-breadcrumb>
 
         <header class="page-head">
-            <h1>{{ category ? category.name : trans('common.products') }}</h1>
+            <h1>{{ category ? category.name : trans('listing.all_products') }}</h1>
         </header>
+
+        <div class="product-listing__toolbar">
+            {% if hasFilters %}
+                <button type="button" class="btn btn--outline product-listing__filters-trigger" data-filters-open>
+                    {{ trans('filters.title') }}{% if filtered %} <span class="product-listing__filters-dot" aria-hidden="true"></span>{% endif %}
+                </button>
+            {% endif %}
+
+            {#
+                The count sits at the start of the toolbar, opposite the
+                sort — which is pushed to the end by its own auto margin,
+                so no order/flex rules are needed here and the pair
+                swaps sides on its own under RTL.
+
+                `products` is ONE page, so its length stopped being the
+                answer the moment the listing was paged — say which
+                slice of how many is on screen instead. The bare count
+                stays as a fallback for a render that arrives without
+                `pagination`.
+            #}
+            {% if pagination.total|default(0) > 0 %}
+                <p class="product-listing__count">
+                    {{ trans('listing.showing', {
+                        from: pagination.from,
+                        to: pagination.to,
+                        total: pagination.total
+                    }) }}
+                </p>
+            {% elseif products|length > 0 %}
+                <p class="product-listing__count">{{ products|length }} {{ trans('common.products_count') }}</p>
+            {% endif %}
+
+            <label class="product-listing__sort">
+                <span>{{ trans('common.sort') }}</span>
+                <select class="f-input" data-sort>
+                    {% for key in sorts|default(['newest', 'price_asc', 'price_desc', 'name']) %}
+                        <option value="{{ key }}" {{ (sort|default('newest')) == key ? 'selected' : '' }}>{{ trans('sort.' ~ key) }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        </div>
 
         <div class="product-listing__layout">
             {% if hasFilters %}
@@ -53,46 +94,6 @@
             {% endif %}
 
             <div class="product-listing__main">
-                <div class="product-listing__toolbar">
-                    {% if hasFilters %}
-                        <button type="button" class="btn btn--outline product-listing__filters-trigger" data-filters-open>
-                            {{ trans('filters.title') }}{% if filtered %} <span class="product-listing__filters-dot" aria-hidden="true"></span>{% endif %}
-                        </button>
-                    {% endif %}
-
-                    {#
-                        The count sits at the start of the toolbar, opposite the
-                        sort — which is pushed to the end by its own auto margin,
-                        so no order/flex rules are needed here and the pair
-                        swaps sides on its own under RTL.
-
-                        `products` is ONE page, so its length stopped being the
-                        answer the moment the listing was paged — say which
-                        slice of how many is on screen instead. The bare count
-                        stays as a fallback for a render that arrives without
-                        `pagination`.
-                    #}
-                    {% if pagination.total|default(0) > 0 %}
-                        <p class="product-listing__count">
-                            {{ trans('listing.showing', {
-                                from: pagination.from,
-                                to: pagination.to,
-                                total: pagination.total
-                            }) }}
-                        </p>
-                    {% elseif products|length > 0 %}
-                        <p class="product-listing__count">{{ products|length }} {{ trans('common.products_count') }}</p>
-                    {% endif %}
-
-                    <label class="product-listing__sort">
-                        <span>{{ trans('common.sort') }}</span>
-                        <select class="f-input" data-sort>
-                            {% for key in sorts|default(['newest', 'price_asc', 'price_desc', 'name']) %}
-                                <option value="{{ key }}" {{ (sort|default('newest')) == key ? 'selected' : '' }}>{{ trans('sort.' ~ key) }}</option>
-                            {% endfor %}
-                        </select>
-                    </label>
-                </div>
 
                 {% if products|length > 0 %}
                     <div class="product-grid">
@@ -168,4 +169,8 @@
             </div>
         </div>
     </div>
+    <section class="hf-recent" data-hf-recent hidden>
+        <h2>{{ trans('product.recently_viewed') }}</h2>
+        <div class="hf-recent__grid"></div>
+    </section>
 {% endblock %}

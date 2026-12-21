@@ -9,8 +9,8 @@
     "author_email": "a.ahemd@serajj.sa",
     "support_url": null,
     "description": {
-        "ar": "",
-        "en": ""
+        "ar": "قالب أزياء راقٍ وهادئ: صور بملء الشاشة وبطاقات طويلة وخطوط متباعدة",
+        "en": "A calm luxury fashion theme: full-screen imagery, tall product pictures and widely spaced type"
     },
     "features": [
         "fonts",
@@ -278,6 +278,70 @@
                             "topnav_links.visible": true
                         }
                     ]
+                },
+                {
+                    "id": "header_transparent",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "شفاف فوق صورة السلايدر",
+                        "en": "Transparent over the hero"
+                    },
+                    "value": true
+                },
+                {
+                    "id": "header_text_controls",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "كلمات بدل الأيقونات (الحساب، البحث، السلة)",
+                        "en": "Words instead of icons (account, search, cart)"
+                    },
+                    "value": true
+                },
+                {
+                    "id": "header_wordmark",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "اسم مكتوب بدل الشعار",
+                        "en": "Written name instead of the logo"
+                    },
+                    "description": {
+                        "ar": "اتركيه فارغاً لعرض شعار المتجر",
+                        "en": "Leave empty to show the store's logo"
+                    },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 40
+                },
+                {
+                    "id": "theme_links_only",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "روابط القالب فقط",
+                        "en": "Use this theme's own links only"
+                    },
+                    "description": {
+                        "ar": "يخفي قوائم المتجر المشتركة في هذا القالب دون حذفها",
+                        "en": "Hides the store's shared menus in this theme without deleting them"
+                    },
+                    "value": false
+                },
+                {
+                    "id": "quiet_controls",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "أدوات هادئة",
+                        "en": "Quiet controls"
+                    },
+                    "value": true,
+                    "description": {
+                        "ar": "ينقل اللغة والعملة إلى أسفل الصفحة ويخفي المفضلة",
+                        "en": "Moves language and currency to the footer and hides the wishlist"
+                    }
                 }
             ]
         },
@@ -367,6 +431,36 @@
                     "label": {
                         "ar": "البريد الإلكتروني للتواصل",
                         "en": "Contact email"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "footer_whatsapp",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "رقم واتساب في الفوتر",
+                        "en": "Footer WhatsApp number"
+                    },
+                    "description": {
+                        "ar": "مثال: +9715xxxxxxxx",
+                        "en": "Example: +9715xxxxxxxx"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "footer_payment_methods",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "شعارات الدفع المعروضة",
+                        "en": "Payment marks to show"
+                    },
+                    "description": {
+                        "ar": "مثال: amex, mastercard, visa. اتركه فارغاً لعرض وسائل الدفع المفعّلة في المتجر",
+                        "en": "Example: amex, mastercard, visa. Leave empty to show the methods the store has switched on"
                     },
                     "required": false,
                     "maxLength": 255
@@ -701,6 +795,48 @@
                         "ar": "الهاتف والبريد وواتساب في التذييل تأتي من إعدادات المتجر الأساسية في لوحة التحكم، لا من هنا",
                         "en": "The phone, email and WhatsApp shown in the footer come from the dashboard's Basic settings, not from here"
                     }
+                },
+                {
+                    "id": "footer_address",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "العنوان",
+                        "en": "Address"
+                    },
+                    "required": false,
+                    "maxLength": 200,
+                    "multilanguage": true
+                },
+                {
+                    "id": "footer_show_documents",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "إظهار السجل التجاري والشهادات",
+                        "en": "Show registration and certificates"
+                    },
+                    "value": true
+                },
+                {
+                    "id": "footer_social_short",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "إظهار إنستغرام وبنترست وتيك توك وسناب شات فقط",
+                        "en": "Show only Instagram, Pinterest, TikTok and Snapchat"
+                    },
+                    "value": true
+                },
+                {
+                    "id": "chat_button_dark",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "زر المحادثة داكن وفي بداية الصفحة",
+                        "en": "Dark chat button at the start side of the page"
+                    },
+                    "value": true
                 }
             ]
         },
@@ -712,6 +848,20 @@
             },
             "icon": "palette-line",
             "fields": [
+                {
+                    "id": "theme_palette",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "ألوان القالب (أسود)",
+                        "en": "Use the theme's own colour (black)"
+                    },
+                    "description": {
+                        "ar": "أوقفيه لاستخدام لون هوية المتجر",
+                        "en": "Turn off to use the store's brand colour"
+                    },
+                    "value": true
+                },
                 {
                     "id": "header_bg_color",
                     "type": "string",
@@ -826,6 +976,21 @@
                     "label": {
                         "ar": "سناب شات",
                         "en": "Snapchat"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "social_pinterest",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "بنترست",
+                        "en": "Pinterest"
+                    },
+                    "description": {
+                        "ar": "رابط الحساب كاملاً",
+                        "en": "Full profile URL"
                     },
                     "required": false,
                     "maxLength": 255
@@ -950,6 +1115,79 @@
                     "multilanguage": true,
                     "required": false,
                     "maxLength": 500
+                },
+                {
+                    "id": "product_card_ratio",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": {
+                        "ar": "شكل صورة المنتج",
+                        "en": "Product picture shape"
+                    },
+                    "value": "9/16",
+                    "options": [
+                        {
+                            "label": {
+                                "ar": "طويل (أزياء)",
+                                "en": "Tall (fashion)"
+                            },
+                            "value": "9/16"
+                        },
+                        {
+                            "label": {
+                                "ar": "متوسط",
+                                "en": "Portrait"
+                            },
+                            "value": "3/4"
+                        },
+                        {
+                            "label": {
+                                "ar": "مربع",
+                                "en": "Square"
+                            },
+                            "value": "1/1"
+                        }
+                    ]
+                },
+                {
+                    "id": "product_card_buttons",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "أزرار السلة والمفضلة على البطاقة",
+                        "en": "Cart and wishlist buttons on cards"
+                    },
+                    "value": false
+                },
+                {
+                    "id": "product_show_questions",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "إظهار أسئلة العملاء",
+                        "en": "Show customer questions"
+                    },
+                    "value": false
+                }
+            ]
+        },
+        {
+            "group": "blog",
+            "name": {
+                "ar": "المدونة",
+                "en": "Blog"
+            },
+            "icon": "article-line",
+            "fields": [
+                {
+                    "id": "blog_show_comments",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "إظهار التعليقات",
+                        "en": "Show comments"
+                    },
+                    "value": false
                 }
             ]
         }

@@ -1,0 +1,25 @@
+{#
+    Collection tiles — large pictures with the collection name and a button at
+    the foot of each. The picture zooms slowly on hover.
+
+    | component.source      | 'categories' (filled by hessa.js) | 'manual' |
+    | component.limit       | how many categories                          |
+    | component.items[]     | image, title, url (manual)                   |
+    | component.height      | tile height in px on desktop                 |
+    | component.button_text | label shown on every tile                    |
+#}
+{% set auto = component.source|default('categories') == 'categories' %}
+<section class="block hf-tiles" id="collections-{{ position }}"
+         style="--hf-tile-h: {{ component.height|default('500') }}px" {{ falak_section() }}>
+    <div class="hf-tiles__grid"{% if auto %} data-hf-tiles data-limit="{{ component.limit|default('3') }}" data-button="{{ component.button_text }}"{% else %} data-falak-field="items" data-falak-label="{{ trans('editor.field.items') }}" data-falak-bind="none"{% endif %}>
+        {% for item in (auto ? [] : component.items|default([])) %}
+            <a class="hf-tile" href="{{ item.url|default('/products') }}">
+                {% if item.image %}<img class="hf-tile__img" src="{{ item.image }}" alt="" loading="lazy">{% endif %}
+                <span class="hf-tile__body">
+                    <span class="hf-tile__title" data-falak-part="tile_title">{{ item.title }}</span>
+                    {% if component.button_text %}<span class="hf-tile__btn">{{ component.button_text }}</span>{% endif %}
+                </span>
+            </a>
+        {% endfor %}
+    </div>
+</section>

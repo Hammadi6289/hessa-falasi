@@ -37,6 +37,9 @@
 {% set source = component.source|default('latest') %}
 <section class="block block--products" id="products-{{ position }}" {{ falak_section() }}>
     <div class="container">
+        {% if component.eyebrow %}
+            <p class="hf-eyebrow" data-falak-field="eyebrow" data-falak-label="{{ trans('editor.field.text') }}">{{ component.eyebrow }}</p>
+        {% endif %}
         {% if component.title %}
             <h2 class="block__title" data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}">{{ component.title }}</h2>
         {% endif %}
@@ -48,8 +51,12 @@
             {% if component.category %}category="{{ component.category }}"{% endif %}
             {% if component.show_count %}show-count{% endif %}
             {# Each card carries the platform add-to-cart button. #}
-            card-button
+            {% if theme.settings.get('product_card_buttons') %}card-button{% endif %}
             empty-message="{{ trans('product.none_added') }}"
             source="home.products"></falak-products-list>
+
+        {% if component.button_text and component.button_url %}
+            <p class="hf-section-foot"><a class="btn btn--primary" href="{{ component.button_url }}" data-falak-field="button_text" data-falak-label="{{ trans('editor.field.button') }}">{{ component.button_text }}</a></p>
+        {% endif %}
     </div>
 </section>

@@ -188,4 +188,9 @@
                                action-class="btn btn--primary"></falak-placeholder>
         {% endif %}
     </div>
+    {# Filled by hessa.js from the products this browser has opened. #}
+    <section class="hf-recent" data-hf-recent hidden>
+        <h2>{{ trans('product.recently_viewed') }}</h2>
+        <div class="hf-recent__grid"></div>
+    </section>
 {% endblock %}

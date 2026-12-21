@@ -1,0 +1,242 @@
+{
+    "key": "falak-collection-tiles",
+    "path": "home.collection-tiles",
+    "title": {
+        "ar": "بطاقات المجموعات",
+        "en": "Collection tiles"
+    },
+    "icon": "layout-grid-line",
+    "preview": "images/sections/collection-tiles.png",
+    "is_default": true,
+    "default_sort": 20,
+    "areas": [
+        "home",
+        "pages"
+    ],
+    "styleable": [
+        {
+            "id": "tile_title",
+            "label": {
+                "ar": "عنوان البطاقة",
+                "en": "Tile title"
+            },
+            "properties": [
+                "font_size",
+                "font_weight",
+                "color"
+            ]
+        }
+    ],
+    "fields": [
+        {
+            "id": "source",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": {
+                "ar": "مصدر البطاقات",
+                "en": "Tiles from"
+            },
+            "value": "categories",
+            "options": [
+                {
+                    "label": {
+                        "ar": "تصنيفات المتجر تلقائياً",
+                        "en": "Store categories, automatically"
+                    },
+                    "value": "categories"
+                },
+                {
+                    "label": {
+                        "ar": "بطاقات أضيفها يدوياً",
+                        "en": "Tiles I add by hand"
+                    },
+                    "value": "manual"
+                }
+            ]
+        },
+        {
+            "id": "limit",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": {
+                "ar": "عدد البطاقات",
+                "en": "How many tiles"
+            },
+            "value": "3",
+            "options": [
+                {
+                    "label": {
+                        "ar": "٢",
+                        "en": "2"
+                    },
+                    "value": "2"
+                },
+                {
+                    "label": {
+                        "ar": "٣",
+                        "en": "3"
+                    },
+                    "value": "3"
+                },
+                {
+                    "label": {
+                        "ar": "٤",
+                        "en": "4"
+                    },
+                    "value": "4"
+                },
+                {
+                    "label": {
+                        "ar": "٦",
+                        "en": "6"
+                    },
+                    "value": "6"
+                }
+            ],
+            "conditions": [
+                {
+                    "id": "source",
+                    "operation": "=",
+                    "value": "categories"
+                }
+            ]
+        },
+        {
+            "id": "items",
+            "type": "collection",
+            "format": "collection",
+            "label": {
+                "ar": "البطاقات",
+                "en": "Tiles"
+            },
+            "item_label": {
+                "ar": "بطاقة",
+                "en": "Tile"
+            },
+            "required": false,
+            "minLength": 1,
+            "maxLength": 12,
+            "fields": [
+                {
+                    "id": "items.image",
+                    "type": "string",
+                    "format": "image",
+                    "label": {
+                        "ar": "الصورة",
+                        "en": "Image"
+                    },
+                    "required": false,
+                    "description": {
+                        "ar": "المقاس المناسب 900×900 بكسل",
+                        "en": "Recommended size 900x900 px"
+                    }
+                },
+                {
+                    "id": "items.title",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "العنوان",
+                        "en": "Title"
+                    },
+                    "required": false,
+                    "maxLength": 60,
+                    "multilanguage": true
+                },
+                {
+                    "id": "items.url",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "الرابط",
+                        "en": "Link"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                }
+            ],
+            "value": [
+                {
+                    "items.image": null,
+                    "items.title": {
+                        "ar": "عبايات",
+                        "en": "Abaya"
+                    },
+                    "items.url": "/products"
+                },
+                {
+                    "items.image": null,
+                    "items.title": {
+                        "ar": "مراكش",
+                        "en": "Marrakech"
+                    },
+                    "items.url": "/products"
+                },
+                {
+                    "items.image": null,
+                    "items.title": {
+                        "ar": "قفطان",
+                        "en": "Kaftan"
+                    },
+                    "items.url": "/products"
+                }
+            ],
+            "conditions": [
+                {
+                    "id": "source",
+                    "operation": "=",
+                    "value": "manual"
+                }
+            ]
+        },
+        {
+            "id": "height",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": {
+                "ar": "ارتفاع البطاقة",
+                "en": "Tile height"
+            },
+            "value": "500",
+            "options": [
+                {
+                    "label": {
+                        "ar": "قصير",
+                        "en": "Short"
+                    },
+                    "value": "400"
+                },
+                {
+                    "label": {
+                        "ar": "متوسط",
+                        "en": "Medium"
+                    },
+                    "value": "500"
+                },
+                {
+                    "label": {
+                        "ar": "طويل",
+                        "en": "Tall"
+                    },
+                    "value": "620"
+                }
+            ]
+        },
+        {
+            "id": "button_text",
+            "type": "string",
+            "format": "text",
+            "label": {
+                "ar": "نص الزر",
+                "en": "Button label"
+            },
+            "required": false,
+            "maxLength": 40,
+            "multilanguage": true,
+            "value": {
+                "ar": "عرض المنتجات",
+                "en": "View products"
+            }
+        }
+    ]
+}

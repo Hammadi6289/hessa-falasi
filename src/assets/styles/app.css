@@ -13,16 +13,16 @@
 :root {
     /* fallbacks — overridden by the platform-injected block in master.twig */
 
-    --color-primary: #eb3b67;
-    --color-primary-dark: #176082;
-    --color-primary-light: #382fb9;
-    --color-text: #1f2430;
+    --color-primary: #1c1b1b;
+    --color-primary-dark: #000000;
+    --color-primary-light: #6a6a6a;
+    --color-text: #1c1b1b;
     --font-main: 'Cairo', sans-serif;
     /* derived neutrals */
-    --color-bg: #f0f0f0;
-    --color-surface: #f7f8fa;
-    --color-border: #e8eaef;
-    --color-text-soft: #6b7280;
+    --color-bg: #efefef;
+    --color-surface: #ffffff;
+    --color-border: #cfcfcf;
+    --color-text-soft: #6a6a6a;
     --color-text-faint: #9aa1ad;    
     --color-danger: #c0392b;
     --color-on-primary: #ffffff;
@@ -43,9 +43,9 @@
     --fs-lead: 1.125rem;
 
     /* rhythm */
-    --radius-sm: 0.5rem;
-    --radius: 0.75rem;
-    --radius-lg: 1rem;
+    --radius-sm: 0;
+    --radius: 0;
+    --radius-lg: 0;
     --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
     --shadow: 0 4px 16px rgba(16, 24, 40, 0.08);
     --container: 1200px;
