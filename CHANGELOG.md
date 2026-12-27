@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.2 — 2026-12-27
+
+Review fixes:
+- Collection tiles: quicker, gentler hover zoom (in and out), and a deeper
+  shade at the foot of the picture behind the name and button.
+- Product page: space between the breadcrumb and the picture; the
+  "customised" tag sits on the picture's corner in line with the breadcrumb.
+- Cart on phones: the picture starts level with the name; quantity, line
+  total and remove button are centred on one row.
+- Trustpilot box: the widget frame is centred for every widget type.
+
 ## 0.1.1 — 2026-12-27
 
 Review fixes:
