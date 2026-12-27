@@ -171,7 +171,9 @@
             list.forEach(function (c) {
                 var tile = el('a', 'hf-tile');
                 tile.href = window.falak.url.category(c.id);
-                if (c.image_url) tile.appendChild(image(c.image_url, 'hf-tile__img'));
+                var pic = el('span', 'hf-tile__pic');
+                if (c.image_url) pic.appendChild(image(c.image_url, 'hf-tile__img'));
+                tile.appendChild(pic);
                 var words = el('span', 'hf-tile__body');
                 words.appendChild(el('span', 'hf-tile__title', c.name || ''));
                 var label = grid.getAttribute('data-button');

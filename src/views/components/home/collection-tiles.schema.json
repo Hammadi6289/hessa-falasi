@@ -237,6 +237,36 @@
                 "ar": "عرض المنتجات",
                 "en": "View products"
             }
+        },
+        {
+            "id": "text_place",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": {
+                "ar": "الاسم والزر",
+                "en": "Name and button"
+            },
+            "description": {
+                "ar": "أسفل الصورة يُبقي الصورة كاملة ظاهرة",
+                "en": "Below the picture keeps every part of the photo in view"
+            },
+            "value": "below",
+            "options": [
+                {
+                    "label": {
+                        "ar": "أسفل الصورة",
+                        "en": "Below the picture"
+                    },
+                    "value": "below"
+                },
+                {
+                    "label": {
+                        "ar": "على الصورة",
+                        "en": "On the picture"
+                    },
+                    "value": "over"
+                }
+            ]
         }
     ]
 }

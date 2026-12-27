@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3 — 2026-12-27
+
+Review fixes:
+- Collection tiles: a new "Name and button" choice. Below the picture (the
+  default) sets the name and button under the photo, so nothing printed in
+  a photo is covered; On the picture keeps the overlay. The hover zoom stays
+  inside the picture. New preview for the section.
+
 ## 0.1.2 — 2026-12-27
 
 Review fixes:
