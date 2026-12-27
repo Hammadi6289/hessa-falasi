@@ -55,7 +55,7 @@
     {# ?v= busts browser caches from before the dev no-cache header; bump on asset changes #}
     <link rel="stylesheet" href="{{ 'styles/app.css'|asset }}?v=58">
     {# The Hessa Falasi look, over the starter's own stylesheet. #}
-    <link rel="stylesheet" href="{{ 'styles/hessa.css'|asset }}?v=16">
+    <link rel="stylesheet" href="{{ 'styles/hessa.css'|asset }}?v=36">
 
     <style>
         :root {
@@ -73,6 +73,8 @@
             --color-on-primary: {{ theme.color.text }};
             {% endif %}
             --hf-card-ratio: {{ theme.settings.get('product_card_ratio')|default('9/16') }};
+            --hf-card-ratio-sm: {{ theme.settings.get('product_card_ratio')|default('9/16') == '9/16' ? '3/4' : theme.settings.get('product_card_ratio') }};
+            --hf-card-fit: {{ theme.settings.get('product_image_fit')|default('contain') == 'cover' ? 'cover' : 'contain' }};
             --font-main: 'Falak Riyal', '{{ theme.font.name }}';
 
             {# Merchant background colours (customizer -> Colors group).
@@ -234,7 +236,7 @@
     </script>
 
     <script defer src="{{ 'js/app.js'|asset }}?v=24"></script>
-    <script defer src="{{ 'js/hessa.js'|asset }}?v=7"></script>
+    <script defer src="{{ 'js/hessa.js'|asset }}?v=14"></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

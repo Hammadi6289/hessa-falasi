@@ -9,7 +9,10 @@
     "preview": "images/sections/features.png",
     "is_default": true,
     "default_sort": 40,
-    "areas": ["home", "pages"],
+    "areas": [
+        "home",
+        "pages"
+    ],
     "styleable": [
         {
             "id": "title",
@@ -96,6 +99,7 @@
             "value": [
                 {
                     "items.icon": null,
+                    "items.symbol": "truck",
                     "items.title": {
                         "ar": "شحن سريع",
                         "en": "Fast shipping"
@@ -107,6 +111,7 @@
                 },
                 {
                     "items.icon": null,
+                    "items.symbol": "lock",
                     "items.title": {
                         "ar": "دفع آمن",
                         "en": "Secure payment"
@@ -118,6 +123,7 @@
                 },
                 {
                     "items.icon": null,
+                    "items.symbol": "support",
                     "items.title": {
                         "ar": "دعم متواصل",
                         "en": "Always-on support"
@@ -138,6 +144,72 @@
                         "en": "Icon"
                     },
                     "required": false
+                },
+                {
+                    "id": "items.symbol",
+                    "type": "string",
+                    "format": "dropdown-list",
+                    "label": {
+                        "ar": "أيقونة جاهزة",
+                        "en": "Built-in icon"
+                    },
+                    "description": {
+                        "ar": "تُستخدم عندما لا تكون للبطاقة صورة أيقونة",
+                        "en": "Used when the card has no icon picture"
+                    },
+                    "required": false,
+                    "value": "truck",
+                    "options": [
+                        {
+                            "label": {
+                                "ar": "شاحنة توصيل",
+                                "en": "Delivery truck"
+                            },
+                            "value": "truck"
+                        },
+                        {
+                            "label": {
+                                "ar": "قفل آمن",
+                                "en": "Secure lock"
+                            },
+                            "value": "lock"
+                        },
+                        {
+                            "label": {
+                                "ar": "سماعة الدعم",
+                                "en": "Support headset"
+                            },
+                            "value": "support"
+                        },
+                        {
+                            "label": {
+                                "ar": "إرجاع سهل",
+                                "en": "Easy returns"
+                            },
+                            "value": "returns"
+                        },
+                        {
+                            "label": {
+                                "ar": "هدية",
+                                "en": "Gift"
+                            },
+                            "value": "gift"
+                        },
+                        {
+                            "label": {
+                                "ar": "شارة الجودة",
+                                "en": "Quality badge"
+                            },
+                            "value": "quality"
+                        },
+                        {
+                            "label": {
+                                "ar": "نجمة",
+                                "en": "Star"
+                            },
+                            "value": "star"
+                        }
+                    ]
                 },
                 {
                     "id": "items.title",
@@ -174,8 +246,8 @@
                 "en": "Show icons"
             },
             "description": {
-                "ar": "البطاقات التي لا تملك أيقونة تعرض علامة بديلة.",
-                "en": "Cards with no icon of their own fall back to a placeholder mark."
+                "ar": "تعرض كل بطاقة صورة أيقونتها، أو الأيقونة الجاهزة المختارة لها.",
+                "en": "Each card shows its icon picture, or else the built-in icon picked for it."
             },
             "value": true
         }

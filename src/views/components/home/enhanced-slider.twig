@@ -64,6 +64,12 @@
                 poster instead of shown as the picture.
             #}
             {% set image_mobile = slide.image_mobile|default('')|trim %}
+            {# The starter's sample picture has its own words drawn in, which a
+               phone crops mid-word under the slide's real title: the theme's
+               plain picture stands in for it. #}
+            {% set slide_image = slide.image|default('')|trim %}
+            {% if slide_image ends with 'slider-placeholder-1600x559.png' %}{% set slide_image = 'images/hero-placeholder.svg'|asset %}{% endif %}
+            {% if image_mobile ends with 'slider-placeholder-1600x559.png' %}{% set image_mobile = 'images/hero-placeholder.svg'|asset %}{% endif %}
             {% set video_desktop = slide.video|default('')|trim %}
             {% set video_mobile = slide.video_mobile|default('')|trim %}
             {% if not (video_desktop starts with 'http' or video_desktop starts with '/') %}{% set video_desktop = '' %}{% endif %}
@@ -75,7 +81,7 @@
             {% if not video_mobile and not image_mobile %}
                 {% set video_mobile = video_desktop %}
             {% endif %}
-            {% if not video_desktop and not slide.image %}
+            {% if not video_desktop and not slide_image %}
                 {% set video_desktop = video_mobile %}
             {% endif %}
             <div class="hero-slider__slide{{ loop.first ? ' is-active' : '' }}{{ has_mobile_media ? ' hero-slider__slide--mobile-media' : '' }}" data-falak-field="slides" data-falak-label="{{ trans('editor.field.slides') }}" data-falak-bind="none">
@@ -96,7 +102,7 @@
                            data-hero-video
                            {% if video_desktop %}data-hero-src="{{ video_desktop }}"{% endif %}
                            {% if video_mobile %}data-hero-src-mobile="{{ video_mobile }}"{% endif %}
-                           {% if slide.image %}poster="{{ slide.image }}"{% endif %}
+                           {% if slide_image %}poster="{{ slide_image }}"{% endif %}
                            {% if image_mobile %}data-hero-poster-mobile="{{ image_mobile }}"{% endif %}
                            muted loop playsinline aria-hidden="true"
                            preload="{{ loop.first ? 'auto' : 'none' }}"></video>
@@ -106,7 +112,7 @@
                         {% if image_mobile and not video_mobile %}
                             <source media="(max-width: 767px)" srcset="{{ image_mobile }}">
                         {% endif %}
-                        <img class="hero-slider__img" src="{{ slide.image|default(image_mobile) }}"
+                        <img class="hero-slider__img" src="{{ slide_image|default(image_mobile) }}"
                              alt="{{ slide.title|default('') }}"{{ loop.first ? '' : ' loading="lazy"' }}>
                     </picture>
                 {% endif %}

@@ -43,7 +43,13 @@
                 </div>
             {% endif %}
 
-            <div class="contact__form" data-falak-part="form">
+            {# The words hessa.js shows under each field the shopper left empty. #}
+            <div class="contact__form" data-falak-part="form" data-hf-contact
+                 data-error-name="{{ trans('contact.error_name') }}"
+                 data-error-email="{{ trans('contact.error_email') }}"
+                 data-error-message="{{ trans('contact.error_message') }}"
+                 data-error-field="{{ trans('contact.error_field') }}"
+                 data-error-invalid-email="{{ trans('contact.invalid_email') }}">
                 <falak-contact-form {{ component.show_subject is defined and not component.show_subject ? 'hide-subject' : '' }}></falak-contact-form>
             </div>
         </div>

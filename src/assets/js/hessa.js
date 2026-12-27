@@ -32,11 +32,97 @@
 
     function paintHeader() {
         var first = main.querySelector('.block');
-        var hero = !!first && !!first.querySelector('.hero-slider--full') && header.classList.contains('site-header--can-overlay');
+        /* Only a one-row header goes over the picture: with the categories bar
+           as well it would cover the top of every slide. */
+        var hero = !!first && !!first.querySelector('.hero-slider--full') && header.classList.contains('site-header--can-overlay') &&
+            !header.querySelector('.site-header__navbar');
         var above = parseFloat(root.style.getPropertyValue('--hf-announce-h')) || 0;
         body.classList.toggle('hf-has-hero', hero);
         body.classList.toggle('hf-over-hero', hero && window.scrollY <= above + 4);
     }
+
+    /* The page menu on one line. A link the store's menu repeats from the
+       theme's own links (same address) is drawn once; on desktop the items
+       that do not fit beside the name go into a "More" dropdown, worked out
+       again on every resize. Phones get every item back in the drawer. */
+    var list = header.querySelector('.main-menu__list');
+    var wide = window.matchMedia('(min-width: 861px)');
+    var more = null, moreList = null, moved = [];
+
+    if (list) {
+        var hrefs = {};
+        Array.prototype.forEach.call(list.children, function (li) {
+            var a = li.querySelector(':scope > a');
+            if (!a || li.classList.contains('main-menu__item--drawer-only')) return;
+            var key = (a.getAttribute('href') || '').replace(/[?#].*$/, '').replace(/\/+$/, '') || '/';
+            if (hrefs[key]) li.classList.add('hf-dup'); else hrefs[key] = true;
+        });
+
+        more = el('li', 'main-menu__item has-children hf-more');
+        var moreLink = el('a', '', header.getAttribute('data-hf-more') || 'More');
+        moreLink.href = '#';
+        moreLink.setAttribute('role', 'button');
+        moreLink.setAttribute('aria-haspopup', 'true');
+        moreLink.setAttribute('aria-expanded', 'false');
+        moreList = el('ul', 'main-menu__submenu');
+        more.appendChild(moreLink);
+        more.appendChild(moreList);
+        more.hidden = true;
+        moreLink.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var open = !more.classList.contains('is-open');
+            more.classList.toggle('is-open', open);
+            moreLink.setAttribute('aria-expanded', String(open));
+        });
+        document.addEventListener('click', function (e) {
+            if (!more.contains(e.target)) { more.classList.remove('is-open'); moreLink.setAttribute('aria-expanded', 'false'); }
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && more.classList.contains('is-open')) { more.classList.remove('is-open'); moreLink.setAttribute('aria-expanded', 'false'); moreLink.focus(); }
+        });
+    }
+
+    /* Fits when the last item still ends a gap short of the name in the
+       middle (the menu's column ends there), in either reading direction. */
+    var logo = header.querySelector('.site-header__logo');
+    function fits() {
+        var shown = Array.prototype.filter.call(list.children, function (li) { return li.offsetWidth > 0; });
+        if (!shown.length || !logo) return true;
+        var rtl = getComputedStyle(list).direction === 'rtl';
+        var gap = 24, l = logo.getBoundingClientRect();
+        var first = shown[0].getBoundingClientRect(), last = shown[shown.length - 1].getBoundingClientRect();
+        if (Math.abs(last.top - first.top) > 4) return false;
+        return rtl ? last.left >= l.right + gap : last.right <= l.left - gap;
+    }
+
+    function fitMenu() {
+        if (!list) return;
+        /* everything back where it was, then take from the end */
+        while (moved.length) list.insertBefore(moved.pop(), more.parentNode ? more : null);
+        if (more.parentNode) more.parentNode.removeChild(more);
+        more.hidden = true;
+        more.classList.remove('is-open');
+        if (!wide.matches || fits()) return;
+        list.appendChild(more);
+        more.hidden = false;
+        var items = Array.prototype.filter.call(list.children, function (li) {
+            return li !== more && li.offsetWidth > 0;
+        });
+        while (!fits() && items.length > 1) {
+            var li = items.pop();
+            moved.push(li);
+            moreList.insertBefore(li, moreList.firstChild);
+        }
+    }
+
+    var fitTimer;
+    function refit() { clearTimeout(fitTimer); fitTimer = setTimeout(function () { fitMenu(); measure(); paintHeader(); }, 60); }
+
+    fitMenu();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+    window.addEventListener('resize', refit);
+    if (wide.addEventListener) wide.addEventListener('change', refit);
 
     measure();
     paintHeader();
@@ -333,4 +419,149 @@
             seen.observe(block);
         });
     }
+    /* ------------------------------------------------ 10. contact form
+       The platform form checks only that something is missing and says so
+       once under the button. Before it sends, each required field the
+       shopper left empty (or an email that is not one) is marked on its own
+       with its own line; nothing is sent until they are all filled. */
+    var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    function fieldError(input) {
+        var box = input.closest('[data-hf-contact]');
+        var say = function (key) { return (box && box.getAttribute('data-error-' + key)) || ''; };
+        var value = (input.value || '').trim();
+        if (input.required && !value) return say(input.name) || say('field');
+        if (input.type === 'email' && value && !EMAIL.test(value)) return say('invalid-email');
+        return '';
+    }
+
+    function showError(input, text) {
+        var field = input.closest('.f-contact__field') || input.parentNode;
+        var note = field.querySelector('.hf-field-error');
+        if (!text) {
+            input.removeAttribute('aria-invalid');
+            field.classList.remove('hf-invalid');
+            if (note) note.remove();
+            return;
+        }
+        if (!note) {
+            note = el('p', 'hf-field-error');
+            note.id = (input.id || input.name) + '-error';
+            input.insertAdjacentElement('afterend', note);
+        }
+        note.textContent = text;
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', note.id);
+        field.classList.add('hf-invalid');
+    }
+
+    document.addEventListener('submit', function (e) {
+        var form = e.target;
+        if (!form.matches || !form.matches('[data-hf-contact] form.f-contact')) return;
+        var first = null;
+        Array.prototype.forEach.call(form.querySelectorAll('input, textarea'), function (input) {
+            if (input.type === 'file' || input.type === 'hidden') return;
+            var text = fieldError(input);
+            showError(input, text);
+            if (text && !first) first = input;
+        });
+        if (!first) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var general = form.querySelector('[data-error]');
+        if (general) general.hidden = true;
+        first.focus();
+    }, true);
+
+    /* the mark goes as soon as the field is right */
+    document.addEventListener('input', function (e) {
+        var input = e.target;
+        if (!input.closest || !input.closest('[data-hf-contact] form.f-contact')) return;
+        if (input.getAttribute('aria-invalid') === 'true') showError(input, fieldError(input));
+    }, true);
+    /* ---------------------------------------------- 11. embedded maps
+       A Google map draws its tiles for the size its frame had when it
+       loaded; when the frame later grows (a phone turned, a window resized,
+       the store-map block filled in after the page) the rest stays grey.
+       So a map whose frame changed size is loaded again, once it settles. */
+    if (window.ResizeObserver) {
+        var mapSizes = new WeakMap();
+        var mapTimers = new WeakMap();
+        var mapObserver = new ResizeObserver(function (entries) {
+            entries.forEach(function (entry) {
+                var frame = entry.target;
+                var w = Math.round(entry.contentRect.width), h = Math.round(entry.contentRect.height);
+                var last = mapSizes.get(frame);
+                mapSizes.set(frame, [w, h]);
+                if (!last || !w || !h || (Math.abs(last[0] - w) < 8 && Math.abs(last[1] - h) < 8)) return;
+                clearTimeout(mapTimers.get(frame));
+                mapTimers.set(frame, setTimeout(function () {
+                    if (!frame.isConnected || !frame.getAttribute('src')) return;
+                    /* the same src set again is not loaded again: a fresh copy is */
+                    var copy = frame.cloneNode(false);
+                    mapObserver.unobserve(frame);
+                    frame.replaceWith(copy);
+                    mapObserver.observe(copy);
+                }, 500));
+            });
+        });
+        var watchMaps = function () {
+            document.querySelectorAll('.f-store-map__frame iframe, .hf-map__frame iframe').forEach(function (frame) {
+                if (frame.hasAttribute('data-hf-map')) return;
+                frame.setAttribute('data-hf-map', '');
+                mapObserver.observe(frame);
+            });
+        };
+        watchMaps();
+        var mapQueued = false;
+        new MutationObserver(function () {
+            if (mapQueued) return;
+            mapQueued = true;
+            requestAnimationFrame(function () { mapQueued = false; watchMaps(); });
+        }).observe(document.body, { childList: true, subtree: true });
+    }
+    /* ------------------------------------------------- 12. card tags
+       The card's sale, offer and free-shipping tags are drawn on the
+       picture; they move into a row under the price so the photo stays
+       clear. A card that draws itself again gets its row again. */
+    var tagCards = function (root) {
+        (root || document).querySelectorAll('.f-card__media').forEach(function (media) {
+            var tags = media.querySelectorAll(':scope > .f-card__marks, :scope > .f-card__ship, :scope > .f-card__offer');
+            if (!tags.length) return;
+            var body = media.parentElement && media.parentElement.querySelector('.f-card__body');
+            if (!body) return;
+            var row = body.querySelector(':scope > .hf-card__tags');
+            if (!row) {
+                row = document.createElement('div');
+                row.className = 'hf-card__tags';
+                body.appendChild(row);
+            }
+            row.textContent = '';
+            tags.forEach(function (t) { row.appendChild(t); });
+        });
+    };
+    tagCards();
+    var tagQueued = false;
+    new MutationObserver(function () {
+        if (tagQueued) return;
+        tagQueued = true;
+        requestAnimationFrame(function () { tagQueued = false; tagCards(); });
+    }).observe(document.body, { childList: true, subtree: true });
+    /* ------------------------------------------------ 13. brand logos
+       A logo that does not load shows the brand's name instead of the
+       browser's broken-picture mark. */
+    var brandName = function (img) {
+        var name = document.createElement('span');
+        name.setAttribute('dir', 'auto');
+        name.textContent = img.getAttribute('alt') || '';
+        img.replaceWith(name);
+    };
+    document.addEventListener('error', function (e) {
+        var img = e.target;
+        if (img && img.tagName === 'IMG' && img.closest && img.closest('.hf-brands__list')) brandName(img);
+    }, true);
+    /* one that failed before this script ran */
+    document.querySelectorAll('.hf-brands__list img').forEach(function (img) {
+        if (img.complete && !img.naturalWidth) brandName(img);
+    });
 })();

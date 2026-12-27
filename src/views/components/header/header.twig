@@ -15,7 +15,7 @@
 {# "Use this theme's own links only" leaves the store's shared menus alone and
    simply does not draw them here. #}
 {% set store_menus = theme.settings.get('theme_links_only') ? {} : menus %}
-<header data-hf-header
+<header data-hf-header data-hf-more="{{ trans('menu.more') }}"
         style="--hf-l-search: '{{ trans('search.title')|escape('css') }}'; --hf-l-account: '{{ trans('header.account')|escape('css') }}'; --hf-l-cart: '{{ trans('cart.title')|escape('css') }}'"
         class="site-header{{ theme.settings.get('header_text_controls', true) ? ' site-header--text' : '' }}{{ theme.settings.get('header_transparent', true) ? ' site-header--can-overlay' : '' }}{{ theme.settings.get('header_is_sticky', true) ? ' site-header--sticky' : '' }}">
     {# Maintenance notice — plain and static, and not dismissible by default:

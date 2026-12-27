@@ -4,7 +4,7 @@
         "en": "Hessa Falasi"
     },
     "slug": "hessa-falasi",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "author": "Afrasiab Ahmad",
     "author_email": "a.ahemd@serajj.sa",
     "support_url": null,
@@ -339,8 +339,8 @@
                     },
                     "value": true,
                     "description": {
-                        "ar": "ينقل اللغة والعملة إلى أسفل الصفحة ويخفي المفضلة",
-                        "en": "Moves language and currency to the footer and hides the wishlist"
+                        "ar": "يخفي المفضلة من أعلى الصفحة",
+                        "en": "Hides the wishlist from the top of the page"
                     }
                 }
             ]
@@ -1081,6 +1081,10 @@
                     "label": {
                         "ar": "طريقة عرض صور المنتج",
                         "en": "Product image display mode"
+                    },
+                    "description": {
+                        "ar": "على بطاقات المنتجات وفي صفحة المنتج والسلة",
+                        "en": "On product cards, the product page and the cart"
                     },
                     "value": "contain",
                     "options": [

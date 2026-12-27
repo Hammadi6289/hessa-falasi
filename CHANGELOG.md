@@ -1,5 +1,55 @@
 # Changelog
 
+## 0.1.1 — 2026-12-27
+
+Review fixes:
+- Product cards on phones: the tall picture shape is drawn at 3:4 there, so
+  two cards no longer fill the whole screen.
+- Brands: every brand sits in the same outlined cell and its logo fits
+  inside it, whatever the picture's shape; a logo that fails to load shows
+  the brand's name. New previews for the brands and features sections.
+- Product cards: sale, offer and free-shipping tags sit under the price
+  instead of on the picture, so they never cover the photo.
+- Phone menu: the sign-out button is readable on the dark drawer.
+- Slider: the starter's sample picture (with words drawn in, cropped on
+  phones) is replaced by the theme's own plain picture.
+- Boutique map on phones: less space around the box.
+- Search on phones: the sheet is only as tall as its content, and the
+  result count keeps clear of the scrollbar.
+- Store features: each point shows a fitting line icon (delivery truck,
+  secure lock, support headset, returns, gift, quality badge, star), picked
+  per point in the customizer; points saved before take one by their place.
+- Cart on phones: shorter pictures, words from the top and less space above
+  and between lines.
+- Order summary (thank-you, order page): the picture box has an outline,
+  the empty one too.
+- Thank-you page: the Trustpilot "Review us" button is centred in its box.
+- Footer on phones: less space around the logo; an empty social row takes
+  no room.
+- Store map: when its frame changes size the map loads again, so it always
+  fills the frame.
+- Product page on phones: the SKU is centred under the title like the rest
+  of the buy box, and the breadcrumb has room above and below it.
+- Header: language and currency always show in the top bar as words, next
+  to Account and Search ("Quiet controls" now hides only the wishlist)
+- Header: the page menu keeps to one line; items that do not fit go into a
+  "More" dropdown (sub-items listed under their parent), and a link the
+  store's menu repeats from the theme's own links shows once
+- Header: with the store's categories bar it no longer sits over the hero,
+  so it cannot cover the top of a slide
+- Product cards: a long price with the old price beside it no longer runs
+  off both edges of a narrow card; the old price moves to the next line
+- Product pictures: "Product image display mode" now also applies to cards
+  and the cart, and its default shows the whole picture instead of cutting
+  a square photo down to the tall frame
+- Features: each point sits in its own outlined box
+- Customer reviews: the stars are gold
+- Boutique location: with no map link and no picture, a drawn street map
+  fills the space beside the card
+- Contact form: on sending with fields missing, each one is outlined in red
+  with its own message under it, and nothing is sent until they are filled
+- Phones: the bag shows the number of items in a small badge, not a dot
+
 ## 0.1.0 — 2026-12-21
 
 - Started from the Falak Cart starter theme.

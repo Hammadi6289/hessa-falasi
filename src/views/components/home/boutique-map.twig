@@ -4,6 +4,7 @@
     | component.title / address / hours / button_text / button_url |
     | component.map_url | a Google Maps embed link; anything else is ignored |
     | component.image   | shown when there is no usable map link            |
+    Neither of the two: the theme's own drawn map (images/map-placeholder.svg).
 #}
 {% set map = component.map_url|default('')|trim %}
 <section class="block hf-map" id="boutique-{{ position }}" {{ falak_section() }}>
@@ -22,6 +23,10 @@
                     <iframe src="{{ map }}" title="{{ component.title }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
                 {% elseif component.image %}
                     <img src="{{ component.image }}" alt="" loading="lazy">
+                {% else %}
+                    {# Neither a map link nor a picture yet: a drawn street map
+                       with a pin, so the card never stands next to an empty box. #}
+                    <img class="hf-map__drawn" src="{{ 'images/map-placeholder.svg'|asset }}" alt="" loading="lazy">
                 {% endif %}
             </div>
         </div>

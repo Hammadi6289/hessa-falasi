@@ -3,6 +3,7 @@
     | Variable                 | Type    | Description                 |
     | component.title          | ?string | section title               |
     | component.items[].icon   | ?string | small image URL             |
+    | component.items[].symbol | ?string | built-in icon key           |
     | component.items[].title  | string  | localized server-side       |
     | component.items[].text   | ?string | localized server-side       |
     | position                 | int     |                             |
@@ -18,6 +19,21 @@
     the card itself is styled through its data-falak-field="items" tag.
 #}
 {% set show_icons = component.show_icons is defined ? component.show_icons : true %}
+{#
+    Built-in line icons. A card with no picture of its own uses the icon
+    picked for it; a card saved before the picker existed takes one by its
+    place in the row (shipping, payment, support, returns, gift, quality).
+#}
+{% set glyphs = {
+    truck:   '<path d="M3 6h11v9H3z"/><path d="M14 9h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>',
+    lock:    '<rect x="5" y="10.5" width="14" height="9.5" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/>',
+    support: '<path d="M4.5 13.5v-1.5a7.5 7.5 0 0 1 15 0v1.5"/><rect x="3.5" y="13" width="3.5" height="5.5" rx="1.2"/><rect x="17" y="13" width="3.5" height="5.5" rx="1.2"/><path d="M19 18.5c0 1.6-2 2.5-5 2.5"/>',
+    returns: '<path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5 4 9l4 4"/>',
+    gift:    '<rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18M12 9v11"/><path d="M12 9c-1.5-3.5-5-4-5-1.5S10 9 12 9c2 0 5 0 5-1.5S13.5 5.5 12 9z"/>',
+    quality: '<circle cx="12" cy="9.5" r="5.5"/><path d="m9 14.2-1.5 6.3L12 18l4.5 2.5-1.5-6.3"/>',
+    star:    '<path d="m12 4 2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.7 5.4-.7z"/>'
+} %}
+{% set order = ['truck', 'lock', 'support', 'returns', 'gift', 'quality'] %}
 
 <section class="block block--features" id="features-{{ position }}" {{ falak_section() }}>
     <div class="container">
@@ -30,7 +46,7 @@
                 <div class="feature-card" data-falak-field="items" data-falak-label="{{ trans('editor.field.items') }}" data-falak-bind="none">
                     {% if show_icons %}
                         <div class="feature-card__icon" data-falak-part="card_icon" aria-hidden="true">
-                            {% if item.icon %}<img src="{{ item.icon }}" alt="">{% else %}✦{% endif %}
+                            {% if item.icon %}<img src="{{ item.icon }}" alt="">{% else %}{% set key = item.symbol|default(order[loop.index0 % 6]) %}<svg class="feature-card__glyph" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">{{ (glyphs[key]|default(glyphs.star))|raw }}</svg>{% endif %}
                         </div>
                     {% endif %}
                     <h3 data-falak-part="card_title">{{ item.title }}</h3>
