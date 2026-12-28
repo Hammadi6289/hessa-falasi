@@ -297,6 +297,8 @@
                     card._product = product;
                     card.setAttribute('product-id', product.id);
                     card.setAttribute('source', 'recent');
+                    if (document.body.classList.contains('hf-card-buy')) { card.setAttribute('show-add-button', ''); card.setAttribute('show-wishlist', ''); }
+                    else if (document.body.classList.contains('hf-card-wish')) card.setAttribute('show-wishlist', '');
                     shelf.querySelector('.hf-recent__grid').appendChild(card);
                     shelf.hidden = false;
                 });

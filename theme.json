@@ -4,7 +4,7 @@
         "en": "Hessa Falasi"
     },
     "slug": "hessa-falasi",
-    "version": "0.1.4",
+    "version": "0.1.5",
     "author": "Afrasiab Ahmad",
     "author_email": "a.ahemd@serajj.sa",
     "support_url": null,
@@ -1075,7 +1075,7 @@
                     "value": true
                 },
                 {
-                    "id": "product_image_fit",
+                    "id": "product_image_mode",
                     "type": "items",
                     "format": "dropdown-list",
                     "label": {
@@ -1086,7 +1086,7 @@
                         "ar": "على بطاقات المنتجات وفي صفحة المنتج والسلة",
                         "en": "On product cards, the product page and the cart"
                     },
-                    "value": "contain",
+                    "value": "cover",
                     "options": [
                         {
                             "label": {
@@ -1121,14 +1121,14 @@
                     "maxLength": 500
                 },
                 {
-                    "id": "product_card_ratio",
+                    "id": "product_card_shape",
                     "type": "items",
                     "format": "dropdown-list",
                     "label": {
                         "ar": "شكل صورة المنتج",
                         "en": "Product picture shape"
                     },
-                    "value": "9/16",
+                    "value": "3/4",
                     "options": [
                         {
                             "label": {
@@ -1162,6 +1162,20 @@
                         "en": "Cart and wishlist buttons on cards"
                     },
                     "value": false
+                },
+                {
+                    "id": "product_card_wishlist",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "زر \"أضف إلى المفضلة\" على البطاقة",
+                        "en": "\"Add to wishlist\" heart on cards"
+                    },
+                    "description": {
+                        "ar": "قلب على صورة كل منتج لحفظه في المفضلة",
+                        "en": "A heart on every product picture to save it to the wishlist"
+                    },
+                    "value": true
                 },
                 {
                     "id": "product_show_questions",

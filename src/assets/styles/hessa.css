@@ -248,10 +248,10 @@ h3 { font-size: 1rem; }
 /* --------------------------------------------------------------- products */
 .f-list__grid, .product-grid { gap: 3.75rem clamp(1rem, 4.2vw, 3.75rem); }
 .f-card__inner, .f-card__inner:hover { border: 0; background: none; box-shadow: none; transform: none; }
-.f-card__media { aspect-ratio: var(--hf-card-ratio, 9/16); }
+.f-card__media { aspect-ratio: var(--hf-card-ratio, 3/4); }
 /* "Product image display mode": the whole picture by default, so a square
    product photo is not cut down to fit the tall frame. */
-.f-card__media img { object-fit: var(--hf-card-fit, contain); }
+.f-card__media img { object-fit: var(--hf-card-fit, cover); }
 .f-card__media img { transition: opacity 0.4s ease; }
 .f-card:hover .f-card__media img { opacity: 0.88; }
 .f-card__body { gap: 0.35rem; padding: 1.25rem 0 0; align-items: center; text-align: center; }
@@ -326,7 +326,7 @@ body:not(.footer-is-dark) .site-footer { background: var(--color-footer-bg, #fff
 .gallery__main { border: 0; background: none; }
 .gallery__main img { aspect-ratio: auto; max-height: 85svh; }
 .gallery__thumb { flex: none; inline-size: 4.5rem; border-width: 1px; border-color: transparent; background: none; }
-.gallery__thumb img { aspect-ratio: var(--hf-card-ratio, 9/16); object-fit: var(--hf-card-fit, contain); }
+.gallery__thumb img { aspect-ratio: var(--hf-card-ratio, 3/4); object-fit: var(--hf-card-fit, cover); }
 .gallery__thumb.is-active { border-color: var(--color-text); }
 .product-single__info h1 { font-size: 1.125rem; line-height: 1.65; }
 .product-single__categories { font: 500 0.6875rem var(--hf-head); letter-spacing: var(--hf-track); text-transform: uppercase; margin-block-end: 1rem; }
@@ -657,8 +657,8 @@ body:has(.blog-post) .site-footer { margin-block-start: 0; }
 
 /* --------------------------------------------- cart lines, sheets, dialogs */
 .cart-item { gap: 1.6rem; padding-block: 1.9rem; }
-.cart-item__media img, .cart-item__clip, .cart-item__placeholder { inline-size: 7.5rem; block-size: auto; aspect-ratio: var(--hf-card-ratio, 9/16); border: 0; background: none; }
-.cart-item__media img { object-fit: var(--hf-card-fit, contain); }
+.cart-item__media img, .cart-item__clip, .cart-item__placeholder { inline-size: 7.5rem; block-size: auto; aspect-ratio: var(--hf-card-ratio, 3/4); border: 0; background: none; }
+.cart-item__media img { object-fit: var(--hf-card-fit, cover); }
 .cart-item__info a.cart-item__name { margin-block-end: 0.5rem; font: 500 0.6875rem/1.65 var(--hf-head); letter-spacing: var(--hf-track); text-transform: uppercase; }
 .cart-item__unit, .cart-item__line-total { font: 500 0.6875rem var(--hf-head); letter-spacing: var(--hf-track); }
 .cart-summary h2 { font-size: 0.875rem; }
@@ -1215,4 +1215,26 @@ body.hf-chat #falak-whatsapp-button:focus-visible { outline: 2px solid #fff; out
 @media (max-width: 820px) {
     .hf-tiles--below .hf-tile__pic { height: min(var(--hf-tile-h, 500px), 110vw); }
     .hf-tiles--below .hf-tile__body { padding: 1.1rem 0 0; }
+}
+
+/* ── Review round 8: "Add to wishlist" heart on cards ─────────────────────
+   With the cart button off, the card's actions row holds only the heart:
+   it sits over the picture's top corner instead of a row of its own. */
+.f-card__inner { position: relative; }
+.f-card__actions:not(:has(falak-add-product-button)):has(.f-wishlist) {
+    position: absolute; inset-block-start: 0.6rem; inset-inline-end: 0.6rem; z-index: 3;
+    padding: 0; margin: 0; display: block; inline-size: auto;
+}
+.f-card__actions:not(:has(falak-add-product-button)) .f-card__wishlist {
+    display: grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; padding: 0;
+    border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.92); color: var(--color-text, #1c1b1b);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); cursor: pointer; transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.f-card__actions:not(:has(falak-add-product-button)) .f-card__wishlist:hover { transform: scale(1.08); background: #fff; }
+.f-card__actions:not(:has(falak-add-product-button)) .f-card__wishlist:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.f-card__actions:not(:has(falak-add-product-button)) .f-card__wishlist .f-wishlist__icon { inline-size: 1.05rem; block-size: 1.05rem; }
+.f-card__wishlist[aria-pressed="true"] .f-wishlist__icon { fill: currentColor; }
+@media (max-width: 640px) {
+    .f-card__actions:not(:has(falak-add-product-button)):has(.f-wishlist) { inset-block-start: 0.45rem; inset-inline-end: 0.45rem; }
+    .f-card__actions:not(:has(falak-add-product-button)) .f-card__wishlist { inline-size: 2rem; block-size: 2rem; }
 }

@@ -22,5 +22,5 @@
    buy and no heart. #}
 <falak-product-card
     product="{{ product|json_encode|escape('html_attr') }}"
-    {% if theme.settings.get('product_card_buttons') %}show-add-button show-wishlist{% endif %}
+    {% if theme.settings.get('product_card_buttons') %}show-add-button show-wishlist{% elseif theme.settings.get('product_card_wishlist') %}show-wishlist{% endif %}
     source="{{ source|default('listing') }}"></falak-product-card>

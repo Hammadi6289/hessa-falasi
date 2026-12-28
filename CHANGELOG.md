@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.5 — 2026-12-28
+
+Review fixes:
+- Product cards: pictures now fill the card. The defaults are Cover and the
+  3/4 shape, and the settings were renamed so that stores which saved the
+  old Contain default get the new one; Contain is still offered. New
+  previews for the products and products slider sections.
+
+New:
+- "Add to wishlist" heart on every product card, over the picture's corner
+  (home, listing, search, related and recently viewed). A new switch, on by
+  default; with the cart buttons on, the heart stays beside Add to cart.
+
 ## 0.1.4 — 2026-12-28
 
 Review fixes:

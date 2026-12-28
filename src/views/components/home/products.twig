@@ -52,6 +52,7 @@
             {% if component.show_count %}show-count{% endif %}
             {# Each card carries the platform add-to-cart button. #}
             {% if theme.settings.get('product_card_buttons') %}card-button{% endif %}
+            {% if theme.settings.get('product_card_wishlist') %}card-wishlist{% endif %}
             empty-message="{{ trans('product.none_added') }}"
             source="home.products"></falak-products-list>
 
