@@ -482,16 +482,22 @@
         if (input.getAttribute('aria-invalid') === 'true') showError(input, fieldError(input));
     }, true);
     /* ---------------------------------------------- 11. embedded maps
-       A Google map draws its tiles for the size its frame had when it
-       loaded; when the frame later grows (a phone turned, a window resized,
-       the store-map block filled in after the page) the rest stays grey.
-       So a map whose frame changed size is loaded again, once it settles. */
+       A Google map lays itself out for the size its frame has when it
+       starts loading, and later growth leaves the rest of the frame grey.
+       The store-map block is drawn after the page, so its frame can start
+       loading before its own size is known. So a map's address is held
+       back until the frame is on (or near) the screen and its size has
+       stopped changing, and a map whose frame changes size later (a phone
+       turned, a window resized) is loaded again once it settles. */
     if (window.ResizeObserver) {
+        var MAPS = '.f-store-map__frame iframe, .hf-map__frame iframe';
         var mapSizes = new WeakMap();
         var mapTimers = new WeakMap();
+        var sizeOf = function (el) { return [Math.round(el.clientWidth), Math.round(el.clientHeight)]; };
         var mapObserver = new ResizeObserver(function (entries) {
             entries.forEach(function (entry) {
                 var frame = entry.target;
+                if (!frame.getAttribute('src')) return;
                 var w = Math.round(entry.contentRect.width), h = Math.round(entry.contentRect.height);
                 var last = mapSizes.get(frame);
                 mapSizes.set(frame, [w, h]);
@@ -503,23 +509,55 @@
                     var copy = frame.cloneNode(false);
                     mapObserver.unobserve(frame);
                     frame.replaceWith(copy);
+                    mapSizes.set(copy, sizeOf(copy));
                     mapObserver.observe(copy);
                 }, 500));
             });
         });
+        /* load the held map once its frame keeps one size for two frames */
+        var mountMap = function (frame) {
+            var before = sizeOf(frame);
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    var now = sizeOf(frame);
+                    if (now[0] < 50 || now[1] < 50 || now[0] !== before[0] || now[1] !== before[1]) { mountMap(frame); return; }
+                    var src = frame.getAttribute('data-hf-src');
+                    if (!src) return;
+                    frame.removeAttribute('data-hf-src');
+                    mapSizes.set(frame, now);
+                    frame.setAttribute('src', src);
+                });
+            });
+        };
+        var mapView = window.IntersectionObserver ? new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                mapView.unobserve(entry.target);
+                mountMap(entry.target);
+            });
+        }, { rootMargin: '200px 0px' }) : null;
         var watchMaps = function () {
-            document.querySelectorAll('.f-store-map__frame iframe, .hf-map__frame iframe').forEach(function (frame) {
+            document.querySelectorAll(MAPS).forEach(function (frame) {
                 if (frame.hasAttribute('data-hf-map')) return;
                 frame.setAttribute('data-hf-map', '');
+                var src = frame.getAttribute('src');
+                if (src && mapView) {
+                    frame.setAttribute('data-hf-src', src);
+                    frame.removeAttribute('src');
+                    mapView.observe(frame);
+                } else {
+                    mapSizes.set(frame, sizeOf(frame));
+                }
                 mapObserver.observe(frame);
             });
         };
         watchMaps();
-        var mapQueued = false;
-        new MutationObserver(function () {
-            if (mapQueued) return;
-            mapQueued = true;
-            requestAnimationFrame(function () { mapQueued = false; watchMaps(); });
+        /* straight away, not on the next frame: the held address must be
+           taken before the frame gets far with its first load */
+        new MutationObserver(function (records) {
+            for (var i = 0; i < records.length; i++) {
+                if (records[i].addedNodes.length) { watchMaps(); return; }
+            }
         }).observe(document.body, { childList: true, subtree: true });
     }
     /* ------------------------------------------------- 12. card tags

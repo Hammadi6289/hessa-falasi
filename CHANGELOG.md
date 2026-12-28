@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.4 — 2026-12-28
+
+Review fixes:
+- Store map (contact page and boutique map): the map waits to load until
+  its frame is on screen and its size has settled, so Google lays it out
+  for the full frame on phones and desktop alike; a frame that changes size
+  later still reloads its map.
+
 ## 0.1.3 — 2026-12-27
 
 Review fixes:
