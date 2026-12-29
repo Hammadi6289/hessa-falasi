@@ -4,9 +4,9 @@
         "en": "Hessa Falasi"
     },
     "slug": "hessa-falasi",
-    "version": "0.1.5",
-    "author": "Afrasiab Ahmad",
-    "author_email": "a.ahemd@serajj.sa",
+    "version": "1.0.0",
+    "author": "FalakCart Team",
+    "author_email": "m.mughal@serajj.sa",
     "support_url": null,
     "description": {
         "ar": "قالب أزياء راقٍ وهادئ: صور بملء الشاشة وبطاقات طويلة وخطوط متباعدة",
@@ -1231,5 +1231,5 @@
             }
         }
     ],
-    "repository": "https://github.com/aahemd-glitch/hessa-falasi"
+    "repository": "https://github.com/Hammadi6289/hessa-falasi"
 }
